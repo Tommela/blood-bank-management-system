@@ -1,6 +1,14 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useUser } from '../context/UserContext';
 const FullNavbar = () => {
+  const {currentUser, logout} = useUser()
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
+  const handleSignin = async (e) => {
+    e.preventDefault();
+    navigate('/register')
+  }
 
   const handleBar = () => {
       setIsOpen(!isOpen);
@@ -30,12 +38,23 @@ const FullNavbar = () => {
             <li>
                 <a href="#" className="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">Contact</a>
             </li>
-            <li>
-                <a href="#" className="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">Login</a>
-            </li>
-            <li>
-            <a href='/register' className='block md:bg-black rounded-full md:text-white py-2 md:px-10 px-3'>Sign-in</a>
-            </li>
+            
+            {currentUser ? (
+                <li>
+                    <button className='block md:bg-black rounded-full md:text-white py-2 md:px-10 px-3' onClick={logout}>Logout</button>
+                </li>
+            ) : (
+                <>
+                    <li>
+                        <a href="#" className="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">Login</a>
+                    </li>
+                    <li>
+                        <button className='block md:bg-black rounded-full md:text-white py-2 md:px-10 px-3' onClick={handleSignin}>Sign-in</button>
+                    </li>
+                </>
+                
+            )}
+            
         </ul>
       </div>
       
