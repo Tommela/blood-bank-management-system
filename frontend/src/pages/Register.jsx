@@ -9,14 +9,15 @@ import { useUser } from "../context/UserContext";
 // import bcrypt from 'bcryptjs';
 
 const Register = () => {
-  const {currentUser , login} = useUser()
+  const { currentUser, login } = useUser();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [image, setImage] = useState("");
   const [loading, setLoading] = useState(false);
   const [showType, setShowType] = useState("register");
   const navigate = useNavigate();
-  console.log(currentUser);
+  console.log(image);
 
   // const handlePassword = async (e) => {
   //   setPassword(e.target.value);
@@ -30,24 +31,24 @@ const Register = () => {
   // }
   const handleHomeRoute = async (e) => {
     e.preventDefault();
-    navigate('/')
-  }
+    navigate("/");
+  };
 
   const handleUserSignin = async (e) => {
     e.preventDefault();
     await login(email, password);
     navigate("/");
-  }
+  };
 
   const handleUserSignup = () => {
-    const data = {
-      name,
-      email,
-      password,
-    };
+    const formData = new FormData()
+    formData.append('name', name )
+    formData.append('email', email)
+    formData.append('password', password)
+    formData.append('image', image)
     setLoading(true);
     axios
-      .post("http://localhost:5000/users/", data)
+      .post("http://localhost:5000/users/", formData)
       .then(() => {
         setLoading(false);
         navigate("/");
@@ -61,10 +62,14 @@ const Register = () => {
     <>
       <div className=" grid grid-cols-1 md:grid-cols-3 min-h-screen">
         <div className="hidden md:block ">
-          <img src={login_photo} className=" min-h-screen object-cover" alt="" />
+          <img
+            src={login_photo}
+            className=" min-h-screen object-cover"
+            alt=""
+          />
         </div>
         <div className=" flex justify-center items-center col-span-2">
-          <div className=" shadow-lg rounded-lg p-7 w-2/3">
+          <div className=" shadow-lg rounded-lg p-7">
             <div className=" flex justify-center text-center items-center py-5">
               <img
                 src="https://i.pinimg.com/564x/25/ac/cb/25accbf9cc986dd278fc101f14d09236.jpg"
@@ -75,69 +80,80 @@ const Register = () => {
             </div>
             {loading ? (
               <Spiner />
-             ) : showType === 'register' ? (
-                <>
-                {currentUser ? (
-                  <p>Name: {currentUser.password}</p>
-                ) : ""}
-                  
-                  <Title title={"Sign-up"}  />
-                  <div className="relative z-0 w-full mb-5 group">
-                    <input
-                      type="text"
-                      className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-                      placeholder=" "
-                      required
-                      onChange={(e) => setName(e.target.value)}
-                    />
-                    <Labels name={"Name"} />
-                  </div>
-                  <div className="relative z-0 w-full mb-5 group">
-                    <input
-                      type="email"
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-                      placeholder=" "
-                      required
-                    />
-                    <Labels name={"Email Address"} />
-                  </div>
-                  <div className="grid md:grid-cols-2 md:gap-6">
-                    <div className="relative z-0 w-full mb-5 group">
-                      <input
-                        type="password"
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-                        placeholder=" "
-                        required
-                      />
-                      <Labels name={"Password"} />
-                    </div>
-                    <div className="relative z-0 w-full mb-5 group">
-                      <input
-                        type="password"
-                        className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-                        placeholder=" "
-                        required
-                      />
-                      <Labels name={"Comfirm it"} />
-                    </div>
-                  </div>
-                  <br />
-                  <button
-                    className=" bg-black py-2 px-12 text-white font-mono"
-                    onClick={handleUserSignup}
-                  >
-                    Sign-up
-                  </button>
-                  <button className=" px-4 font-mono" onClick={() => setShowType("signin")}> Sign-in ? </button>
-                  
-                  <button className=" px-2 font-mono text-red-600" onClick={handleHomeRoute}> Back To Home </button>
-          
-                </>
-             ) : (
+            ) : showType === "register" ? (
               <>
-                <Title title={"Sign-in"}  />
+                {currentUser ? <p>Name: {currentUser.password}</p> : ""}
+                <Title title={"Sign-up"} />
+                <div className="relative z-0 w-full mb-5 group">
+                  <input
+                    type="text"
+                    className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    placeholder=" "
+                    required
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                  <Labels name={"Name"} />
+                </div>
+                <div className="relative z-0 w-full mb-5 group">
+                  <input
+                    type="email"
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    placeholder=" "
+                    required
+                  />
+                  <Labels name={"Email Address"} />
+                </div>
+                <div className="grid md:grid-cols-2 md:gap-6">
+                  <div className="relative z-0 w-full mb-5 group">
+                    <input
+                      type="password"
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                      placeholder=" "
+                      required
+                    />
+                    <Labels name={"Password"} />
+                  </div>
+                  <div className="relative z-0 w-full mb-5 group">
+                    <input
+                      type="password"
+                      className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                      placeholder=" "
+                      required
+                    />
+                    <Labels name={"Comfirm it"} />
+                  </div>
+                </div>
+                <input
+                  type="file"
+                  onChange={(e) => setImage(e.target.files[0])}
+                  className="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
+                />
+                <br />
+                <button
+                  className=" bg-black py-2 px-12 text-white font-mono"
+                  onClick={handleUserSignup}
+                >
+                  Sign-up
+                </button>
+                <button
+                  className=" px-4 font-mono"
+                  onClick={() => setShowType("signin")}
+                >
+                  Sign-in ?
+                </button>
+
+                <button
+                  className=" px-2 font-mono text-red-600"
+                  onClick={handleHomeRoute}
+                >
+                  Back To Home
+                </button>
+              </>
+            ) : (
+              <>
+                <Title title={"Sign-in"} />
                 <div className="relative z-0 w-full mb-5 group">
                   <input
                     type="email"
@@ -164,10 +180,14 @@ const Register = () => {
                 >
                   Sign-up
                 </button>
-                <button className=" font-mono px-4" onClick={() => setShowType("register")}> Register </button>
+                <button
+                  className=" font-mono px-4"
+                  onClick={() => setShowType("register")}
+                >
+                  Register
+                </button>
               </>
-             )}
-            
+            )}
           </div>
         </div>
       </div>

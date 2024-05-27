@@ -3,7 +3,7 @@ const Backgroud = () => {
   return (
     <div className=" px-12 lg:px-32 pt-5 mb-10">
         <div className=" relative">
-            <img src={backgroundImage} className=" w-full h-[500px] rounded-sm object-cover"/>
+            <img src={backgroundImage} className=" w-full h-[500px] rounded-xl object-cover"/>
             <div className="text-black text-2xl md:text-3xl absolute inset-0 flex items-center left-3 right-3  ">
               <div className=" bg-white w-[600px] md:p-5 rounded-xl p-3">
                 <p className=' uppercase'>
@@ -18,6 +18,11 @@ const Backgroud = () => {
                   </a>
                 </div>
               </div>
+            </div>
+            <div className=" absolute bg-rose-900 inset-0 h-10 w-10 rounded-full top-2 left-2 flex justify-center text-center items-center">
+             <div className="relative">
+             <i className="fa-solid fa-hospital text-white text-2xl"></i>
+             </div>
             </div>
         </div>
     </div>

@@ -1,12 +1,15 @@
 import express from "express";
 import { User } from "../models/userModel.js";
+import multer from "multer";
+const upload = multer({ dest: 'uploads/' })
 
 const router = express.Router();
 
 //user register route
-router.post('/', async (req, res) => {
+router.post('/', upload.single('image'), async (req, res) => {
+    console.log(req.body);
     try {
-        if ( !req.body ) {
+        if ( !req.body ) { 
             return res.status(400).send({
                 message: 'Success, send user info'
             });
@@ -14,7 +17,8 @@ router.post('/', async (req, res) => {
         const newUser = {
             name: req.body.name,
             email: req.body.email,
-            password: req.body.password
+            password: req.body.password,
+            imageUrl: req.file.path
         };
         const user = await User.create(newUser);
         return res.status(201).send(user);

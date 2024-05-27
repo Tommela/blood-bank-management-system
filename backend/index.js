@@ -3,6 +3,8 @@ import { PORT, mogoDBURL } from "./config.js";
 import mongoose from 'mongoose';
 import cors from 'cors'
 import userRoutes from "./routes/userRoutes.js";
+import campRoutes from "./routes/campRoutes.js"
+import bodyParser from "body-parser";
 
 
 const app = express();
@@ -11,9 +13,14 @@ app.use(express.json());
 
 //Handling COR policy
 app.use(cors())
+app.use(bodyParser.urlencoded({ extended: false }))
+app.use(bodyParser.json())
+app.use('/uploads', express.static('uploads'))
 
 // Use user routes
 app.use('/users', userRoutes);
+// Use camp routers
+app.use('/camps', campRoutes)
 
 //connect with mongodb
 mongoose
