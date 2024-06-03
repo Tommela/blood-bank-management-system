@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react'
 import Spiner from "../Spiner"
+import { Link } from 'react-router-dom';
 const Camps = () => {
   const [camps, setCamps] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -38,7 +39,9 @@ const Camps = () => {
                 <h2 className=' text-xl mt-3'>{camp.name} </h2>
                 <div className="my-2">
                   <p className='text-sm'> <span className=' font-bold uppercase'>Location</span> - {camp.location}</p>
-                  <div className=' text-center text-sm py-2 px-7 bg-slate-900 text-white rounded-md mt-3'>Check Information</div>
+                  <Link to={`/admin/update/${camp._id}`}>
+                  <div  className=' text-center text-sm py-2 px-7 bg-slate-900 text-white rounded-md mt-3'>Check Information</div>
+                  </Link>
                 </div>
                </div>
              </div>

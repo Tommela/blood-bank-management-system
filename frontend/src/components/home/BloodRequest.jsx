@@ -1,4 +1,4 @@
-import backgroundImage from '../../assets/images/background.jpg'; 
+import request from '../../assets/images/request.jpg'; 
 
 
 const BloodRequest = () => {
@@ -12,14 +12,14 @@ const BloodRequest = () => {
                         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Et nulla ratione officiis velit, id, amet commodi explicabo possimus fuga molestiae, 
                             ipsam adipisci. Placeat aspernatur voluptatibus hic, doloribus at vero veritatis.</p>
                         <div className=" flex w-full font-mono py-7">
-                            <button className='py-2 px-8 rounded-md bg-white text-black mr-4 uppercase'>Request Blood</button>
+                            <a href='#camp' className='py-2 px-8 rounded-md bg-white text-black mr-4 uppercase'>Request Blood</a>
                             <button className='py-2 px-8 rounded-md bg-white text-black uppercase'>More</button>
                         </div>
                     </div>
                 </div>
                 <div className="">
                     <div className="">
-                        <img className=' object-cover h-96 rounded-md' src={backgroundImage} alt="" />
+                        <img className=' object-cover h-96 rounded-md' src={request} alt="" />
                     </div>
                 </div>
             </div>

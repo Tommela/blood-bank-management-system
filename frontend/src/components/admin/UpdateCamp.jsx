@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Spiner from "../Spiner";
 import axios from "axios";
-import updatecamp from "../../assets/images/updatecamp.jpg"
+// import updatecamp from "../../assets/images/updatecamp.jpg"
 
 const UpdateCamp = () => {
   const [loading, setLoading] = useState(false);
@@ -75,13 +75,14 @@ const UpdateCamp = () => {
   return (
     <>
       {loading ? <Spiner /> : ""}
-      <div className="max-h-screen">
+      <div className="">
       <div onClick={handleAdminRoute} className=" bg-slate-700 py-3 text-white px-4 uppercase text-xl"><i className="fa-solid fa-left-long"></i></div>
-        <div className=" relative">
-          <img className=" w-full max-h-screen  rounded-sm object-cover" src={updatecamp} alt=""/>
-          <div className="absolute inset-0  grid grid-cols-1 md:grid-cols-2  items-center justify-center gap-6  px-2">
-            <div className=" flex justify-center">
-              <img className="rounded-lg object-cover h-96 w-2/3" src={`http://localhost:5000/${image}`} alt="" />
+          <div className=" relative">
+          {/* <img className=" h-screen w-full  rounded-sm object-cover" src={updatecamp} alt=""/> */}
+          <div className="absolute inset-0  grid grid-cols-1 md:grid-cols-2  items-center justify-center gap-6  px-2 bg-white">
+            <div className=" flex flex-col justify-center items-center rounded-lg bg-slate-100 p-5">
+              <img className="rounded-lg object-cover h-[500px] w-2/3 shadow-xl " src={`http://localhost:5000/${image}`} alt="" />
+              <h1 className=" text-2xl bg-gray-50 py-2 mt-4 px-4 uppercase rounded-lg">{name} </h1>
             </div>
             <div className="p-3 ">
                <div className=" lg:w-4/5 shadow-lg px-7 py-10  rounded-lg bg-slate-700">

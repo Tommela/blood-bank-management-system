@@ -4,6 +4,9 @@ import Backgroud from "../components/home/Backgroud";
 import Spiner from "../components/Spiner";
 import { useUser } from "../context/UserContext";
 import BloodRequest from "../components/home/BloodRequest";
+import ContactUs from "../components/home/ContactUs";
+import AboutUs from "../components/home/AboutUs";
+import Places from "../components/home/Places";
 
 const Home = () => {
   const {currentUser} = useUser()
@@ -13,6 +16,9 @@ const Home = () => {
       <Intro />
       <BloodRequest />
       <Backgroud />
+      <Places />
+      <ContactUs />
+      <AboutUs />
       {currentUser ? (
         <>
           <p>Name: {currentUser.password}</p> 
@@ -22,6 +28,7 @@ const Home = () => {
        
         </>
       ) : ""}
+
     
       <Spiner />
     </>

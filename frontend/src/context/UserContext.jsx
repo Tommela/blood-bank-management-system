@@ -25,12 +25,17 @@ export const UserProvider = ({ children }) => {
             password,
           };
           console.log(data);
-          const response = await axios.post("http://localhost:5000/users/login", data)
-          console.log(response);
-          if (response.data.user) {
-            const user = response.data.user;
-            setCurrentUser(user)
-            localStorage.setItem("currentUser", JSON.stringify(user));
+          try {
+            const response = await axios.post("http://localhost:5000/users/login", data)
+            console.log(response);
+            if (response.data.user) {
+              const user = response.data.user;
+              setCurrentUser(user)
+              localStorage.setItem("currentUser", JSON.stringify(user));
+              // return 'Login successful';
+            } 
+          } catch (e) {
+            return e.response.data.message;
           }
     }
 

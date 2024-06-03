@@ -41,7 +41,7 @@ router.get('/', async(req, res) => {
         console.log(e.message);
         res.status(500).send({message: e.message})
     }
-})
+});
 
 // get route for single camp
 router.get('/:id', async (req, res)=> {

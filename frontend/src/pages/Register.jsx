@@ -6,6 +6,7 @@ import login_photo from "../assets/images/login.png";
 import Title from "../components/register/Title";
 import Labels from "../components/register/Labels";
 import { useUser } from "../context/UserContext";
+import logo from '../assets/images/logo.jpg'
 // import bcrypt from 'bcryptjs';
 
 const Register = () => {
@@ -14,6 +15,9 @@ const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [image, setImage] = useState("");
+  const [age, setAge] = useState("");
+  const [gender, setGender] = useState("");
+  const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
   const [showType, setShowType] = useState("register");
   const navigate = useNavigate();
@@ -36,8 +40,13 @@ const Register = () => {
 
   const handleUserSignin = async (e) => {
     e.preventDefault();
-    await login(email, password);
-    navigate("/");
+    const message = await login(email, password);
+    if (message) {
+      alert(message)
+    } else{
+      navigate("/");
+    }
+    
   };
 
   const handleUserSignup = () => {
@@ -45,7 +54,11 @@ const Register = () => {
     formData.append('name', name )
     formData.append('email', email)
     formData.append('password', password)
+    formData.append('age', age);
+    formData.append('gender', gender);
+    formData.append('phone', phone);
     formData.append('image', image)
+    
     setLoading(true);
     axios
       .post("http://localhost:5000/users/", formData)
@@ -60,7 +73,7 @@ const Register = () => {
   };
   return (
     <>
-      <div className=" grid grid-cols-1 md:grid-cols-3 min-h-screen">
+      <div className=" grid grid-cols-1 md:grid-cols-2 min-h-screen items-center gap-7">
         <div className="hidden md:block ">
           <img
             src={login_photo}
@@ -68,11 +81,11 @@ const Register = () => {
             alt=""
           />
         </div>
-        <div className=" flex justify-center items-center col-span-2">
-          <div className=" shadow-lg rounded-lg p-7">
+        <div className="  col-span-1 p-7">
+          <div className=" shadow-lg rounded-lg p-7 w-full">
             <div className=" flex justify-center text-center items-center py-5">
               <img
-                src="https://i.pinimg.com/564x/25/ac/cb/25accbf9cc986dd278fc101f14d09236.jpg"
+                src={logo}
                 className="h-10 w-10 border-2 border-green-800 rounded-full"
                 alt="Flowbite Logo"
               />
@@ -94,6 +107,7 @@ const Register = () => {
                   />
                   <Labels name={"Name"} />
                 </div>
+                {/* email */}
                 <div className="relative z-0 w-full mb-5 group">
                   <input
                     type="email"
@@ -104,6 +118,40 @@ const Register = () => {
                   />
                   <Labels name={"Email Address"} />
                 </div>
+                {/* age */}
+                <div className="relative z-0 w-full mb-5 group">
+                  <input
+                    type="text"
+                    className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    placeholder=" "
+                    required
+                    onChange={(e) => setAge(e.target.value)}
+                  />
+                  <Labels name={"DOB dd/mm/yy"} />
+                </div>
+                {/* gender */}
+                <div className="relative z-0 w-full mb-5 group">
+                  <input
+                    type="text"
+                    className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    placeholder=" "
+                    required
+                    onChange={(e) => setGender(e.target.value)}
+                  />
+                  <Labels name={"Gender"} />
+                </div>
+                {/* phone */}
+                <div className="relative z-0 w-full mb-5 group">
+                  <input
+                    type="text"
+                    className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    placeholder=" "
+                    required
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                  <Labels name={"Eg- 09356375"} />
+                </div>
+                {/* password */}
                 <div className="grid md:grid-cols-2 md:gap-6">
                   <div className="relative z-0 w-full mb-5 group">
                     <input
@@ -125,6 +173,7 @@ const Register = () => {
                     <Labels name={"Comfirm it"} />
                   </div>
                 </div>
+                {/* image file */}
                 <input
                   type="file"
                   onChange={(e) => setImage(e.target.files[0])}
@@ -143,7 +192,6 @@ const Register = () => {
                 >
                   Sign-in ?
                 </button>
-
                 <button
                   className=" px-2 font-mono text-red-600"
                   onClick={handleHomeRoute}
@@ -154,38 +202,42 @@ const Register = () => {
             ) : (
               <>
                 <Title title={"Sign-in"} />
-                <div className="relative z-0 w-full mb-5 group">
-                  <input
-                    type="email"
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-                    placeholder=" "
-                    required
-                  />
-                  <Labels name={"Email Address"} />
-                </div>
-                <div className="relative z-0 w-full mb-5 group">
-                  <input
-                    type="password"
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-                    placeholder=" "
-                    required
-                  />
-                  <Labels name={"Password"} />
-                </div>
-                <button
-                  className=" bg-black py-2 px-12 text-white font-mono"
-                  onClick={handleUserSignin}
-                >
-                  Sign-up
-                </button>
-                <button
-                  className=" font-mono px-4"
-                  onClick={() => setShowType("register")}
-                >
-                  Register
-                </button>
+                 <div className="">
+                 <div className="relative z-0 w-full mb-5 group">
+                    <input
+                      type="email"
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                      placeholder=" "
+                      required
+                    />
+                    <Labels name={"Email Address"} />
+                  </div>
+                  <div className="relative z-0 w-full mb-5 group">
+                    <input
+                      type="password"
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                      placeholder=" "
+                      required
+                    />
+                    <Labels name={"Password"} />
+                  </div>
+                  <div className=" w-full flex">
+                  <button
+                      className=" bg-black py-2 px-12 text-white font-mono"
+                      onClick={handleUserSignin}
+                    >
+                      Sign-in
+                    </button>
+                    <button
+                      className=" font-mono px-4"
+                      onClick={() => setShowType("register")}
+                    >
+                      Register
+                    </button>
+                  </div>
+                 </div>
               </>
             )}
           </div>

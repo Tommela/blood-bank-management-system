@@ -1,6 +1,7 @@
 import express from "express";
 import { User } from "../models/userModel.js";
 import multer from "multer";
+import bcrypt from "bcrypt";
 const upload = multer({ dest: 'uploads/' })
 
 const router = express.Router();
@@ -14,11 +15,17 @@ router.post('/', upload.single('image'), async (req, res) => {
                 message: 'Success, send user info'
             });
         }
+
+        const salt = 10;
+        const hash = await bcrypt.hash(req.body.password, salt);
         const newUser = {
             name: req.body.name,
             email: req.body.email,
-            password: req.body.password,
-            imageUrl: req.file.path
+            password: hash,
+            age: req.body.age,
+            gender: req.body.gender,
+            phone: req.body.phone,
+            imageUrl: req.file.path,
         };
         const user = await User.create(newUser);
         return res.status(201).send(user);
@@ -42,9 +49,19 @@ router.post('/login', async (req, res) => {
         const user = await User.findOne({email: email})
         console.log(user);
         if(user) {
-            if(user.password == password) {
+            const validPassword = await bcrypt.compare(password, user.password);
+            if(validPassword) {
                 return res.status(200).json({user});
             }
+            else {
+                return res.status(401).send({
+                    message: 'Invalid email or password'
+                })
+            }
+        } else {
+            return res.status(401).send({
+                message: 'Invalid email or password'
+            })
         }
     } catch (e) {
         console.log(e.message);

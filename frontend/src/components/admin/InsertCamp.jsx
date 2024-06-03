@@ -14,6 +14,14 @@ const InsertCamp = () => {
   const [image, setImage] = useState('');
   const navigate = useNavigate();
 
+  const [isValid, setIsValid] = useState(true);
+
+  const validateEmail = (email) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+
 
   const handleInsertCampSubmit = () => {
     const formData = new FormData()
@@ -64,8 +72,14 @@ const InsertCamp = () => {
             <input onChange={(e) => setName(e.target.value)} type="text" className="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500" placeholder="Enter Camp Name" />
             <input onChange={(e) => setDescription(e.target.value)} type="text" className="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500" placeholder="Description" />
             <input onChange={(e) => setLocation(e.target.value)} type="text" className="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500" placeholder="Location" />
-            <input onChange={(e) => setEmail(e.target.value)} type="text" className="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500" placeholder="Email" />
-            <input onChange={(e) => setPhone(e.target.value)} type="text" className="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500" placeholder="Phonenumber" />
+            <input  onChange={(e) => {
+              const value = e.target.value;
+              setEmail(value);
+              setIsValid(validateEmail(value));
+            }} 
+            type="email" className="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500" placeholder="Email" />
+            {!isValid && <p className="text-red-500 text-sm">Please enter a valid email address.</p>}
+            <input onChange={(e) => setPhone(e.target.value)} type="number" className="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500" placeholder="Phonenumber" />
             <input onChange={(e) => setImage(e.target.files[0])} className="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-no" id="file_input" type="file" />
           </div>
         </Modal.Body>

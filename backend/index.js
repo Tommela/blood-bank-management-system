@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import cors from 'cors'
 import userRoutes from "./routes/userRoutes.js";
 import campRoutes from "./routes/campRoutes.js"
+import appointmentRoutes from "./routes/appointmentRoutes.js"
 import bodyParser from "body-parser";
 
 
@@ -20,7 +21,9 @@ app.use('/uploads', express.static('uploads'))
 // Use user routes
 app.use('/users', userRoutes);
 // Use camp routers
-app.use('/camps', campRoutes)
+app.use('/camps', campRoutes);
+// Use appointment routers
+app.use('/appointments', appointmentRoutes);
 
 //connect with mongodb
 mongoose

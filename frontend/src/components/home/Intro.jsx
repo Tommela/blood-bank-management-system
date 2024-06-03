@@ -23,7 +23,7 @@ const Intro = () => {
                 voluptatibus molestiae explicabo, vero iusto.
             </div>
             <div className=" w-1/3">
-                <button className=" bg-rose-700 text-white py-2 px-12 rounded-full mt-5">
+                <button className=" bg-rose-700 text-white py-2 px-12 rounded-full mt-5 transition delay-150 duration-300 ease-in-out hover:scale-110">
                 Explore
                 </button>
             </div>
