@@ -2,7 +2,6 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import Spiner from "../Spiner";
 import { Modal } from "flowbite-react";
-import { useNavigate } from "react-router-dom";
 
 const Request = () => {
   const [appointments, setAppointments] = useState([]);
@@ -53,7 +52,6 @@ const Request = () => {
   const handleReject = async () => {
     handleUpdate("reject");
   }
-
   const handleUpdate = (action) => {
       const data = {
       username: select.username,

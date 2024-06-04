@@ -4,6 +4,7 @@ import Userlist from "../components/admin/Userlist";
 import Camps from "../components/admin/Camps";
 import Request from "../components/admin/Request";
 import Donate from "../components/admin/Donate";
+import Profile from "../components/admin/Profile";
 
 const Admin = () => {
   const [bar, setBar] = useState(true);
@@ -12,6 +13,7 @@ const Admin = () => {
   const [request, setRequest] = useState(false);
   const [donate, setDonate] = useState(false);
   const [camp, setCamp] = useState(false);
+  const [profile, setProfile] = useState(false);
   
   const handleDash = () => {
     setDash(true);
@@ -19,6 +21,7 @@ const Admin = () => {
     setDonate(false);
     setRequest(false);
     setCamp(false);
+    setProfile(false);
     setBar(!bar);
   };
   const handleUserList = () => {
@@ -27,6 +30,7 @@ const Admin = () => {
     setDonate(false);
     setRequest(false);
     setCamp(false);
+    setProfile(false);
     setBar(!bar);
   };
   const handleRequest = () => {
@@ -35,6 +39,7 @@ const Admin = () => {
    setUserList(false);
    setDash(false);
    setCamp(false);
+   setProfile(false);
    setBar(!bar);
  };
  const handleDonate = () => {
@@ -43,9 +48,11 @@ const Admin = () => {
    setUserList(false);
    setDash(false);
    setCamp(false);
+   setProfile(false);
    setBar(!bar);
  };
  const handleCamp = () => {
+   setProfile(false);
    setCamp(true);
    setDonate(false);
    setRequest(false);
@@ -53,6 +60,15 @@ const Admin = () => {
    setDash(false);
    setBar(!bar);
  };
+ const handleProfile = () => {
+  setProfile(true);
+  setCamp(false);
+  setDonate(false);
+  setRequest(false);
+  setUserList(false);
+  setDash(false);
+  setBar(!bar);
+ }
   const handleSidebar = () => {
     setBar(!bar);
   };
@@ -117,7 +133,7 @@ const Admin = () => {
              </ul>
              <ul className="space-y-3 font-medium ">
                  <li>
-                   <button className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
+                   <button onClick={handleProfile} className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                      <i className="fa-solid fa-user"></i>
                      <span className="flex-1 ms-3 whitespace-nowrap">Profile</span>
                    </button>
@@ -145,6 +161,7 @@ const Admin = () => {
           {request ? <Request /> : ""}
           {donate ? <Donate /> : ""}
           {camp ? <Camps /> : ""}
+          {profile ? <Profile /> : ""}
 
         </div>
       </div>

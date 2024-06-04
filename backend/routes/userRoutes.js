@@ -35,6 +35,22 @@ router.post('/', upload.single('image'), async (req, res) => {
                 message: 'Password should be same'
             });
         }
+         // Check password length
+         if (req.body.password.length < 8) {
+            return res.status(401).send({
+                message: 'Password length should be at least 8'
+            });
+        }
+         // Check password strength
+         //  reference this regex from 
+         //  https://stackoverflow.com/questions/19605150/regex-for-password-must-contain-at-least-eight-characters-at-least-one-number-a
+         const strongRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+         if (!strongRegex.test(req.body.password)) {
+             return res.status(401).send({
+                 message: 'Password should include at least one uppercase, lowercase number & special character'
+             });
+         }
+
         //check image is insert or not
         if (!req.file) {
             return res.status(409).send({
@@ -94,5 +110,19 @@ router.post('/login', async (req, res) => {
         res.status(500).send({message: e.message})
     }
 })
+
+//get all user route
+router.get('/', async (req, res) => {
+    try {
+        const users = await User.find({});
+        return res.status(200).json({
+            length: users.length,
+            data: users
+        });
+    } catch (e) {
+        console.log(e.message);
+        res.status(500).send({message: e.message})
+    }
+});
 
 export default router;

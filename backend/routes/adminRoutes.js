@@ -34,6 +34,20 @@ router.post('/', upload.single('image'), async (req, res) => {
                 message: 'Password should be same'
             });
         }
+         // Check password length
+         if (req.body.password.length < 8) {
+            return res.status(401).send({
+                message: 'Password must be at least 8 characters long'
+            });
+        }
+
+        // Check password strength
+        const strongRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+        if (!strongRegex.test(req.body.password)) {
+            return res.status(401).send({
+                message: 'Password must be strong! - at least one uppercase, letter, number & one special character'
+            });
+        }
         //check image is insert or not
         if (!req.file) {
             return res.status(409).send({
