@@ -155,10 +155,20 @@ const FullNavbar = () => {
             <Modal.Body>
              {currentUser && (
              <div className="">
-             Name - {currentUser.name}
-             <div className="">
-             Address - {currentUser.email}
-             </div>
+              <div className=" grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-7">
+                <div className="">
+                  <img className=" rounded-lg object-cover h-72 w-full" src={`http://localhost:5000/${currentUser?.imageUrl}`} alt="" />
+                </div>
+                <div className=" p-3 shadow-md rounded-md flex items-center">
+                 <div className="">
+                 <p className=" text-gray-600"> <span className=" font-bold text-gray-500 uppercase text-sm">Name - </span>{currentUser.name}</p>  
+                   <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Email - </span>{currentUser.email}</p>
+                   <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Phone - </span>{currentUser.phone}</p>
+                   <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Gender - </span>{currentUser.gender}</p>
+                   <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Age - </span>{currentUser.age}</p>   
+                 </div>
+                </div>
+              </div>
              <hr className=" border border-gray-300 my-3"/>
              <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
               <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">

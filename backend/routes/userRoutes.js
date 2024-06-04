@@ -15,7 +15,33 @@ router.post('/', upload.single('image'), async (req, res) => {
                 message: 'Success, send user info'
             });
         }
-
+        //check email format
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!regex.test(req.body.email)) {
+            return res.status(401).send({
+                message: 'Invalid email format'
+            });
+        }
+        //check existing email is exist or not
+        const existEmail = await User.findOne({ email: req.body.email });
+        if (existEmail) {
+            return res.status(409).send({
+                message: 'Email is already exit!'
+            });
+        }
+        //check same password or not
+        if (req.body.password !== req.body.comfirm) {
+            return res.status(401).send({
+                message: 'Password should be same'
+            });
+        }
+        //check image is insert or not
+        if (!req.file) {
+            return res.status(409).send({
+                message: 'You need to upload profile picture'
+            });
+        }
+        // hash password
         const salt = 10;
         const hash = await bcrypt.hash(req.body.password, salt);
         const newUser = {

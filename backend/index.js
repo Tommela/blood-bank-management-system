@@ -3,8 +3,9 @@ import { PORT, mogoDBURL } from "./config.js";
 import mongoose from 'mongoose';
 import cors from 'cors'
 import userRoutes from "./routes/userRoutes.js";
-import campRoutes from "./routes/campRoutes.js"
-import appointmentRoutes from "./routes/appointmentRoutes.js"
+import campRoutes from "./routes/campRoutes.js";
+import appointmentRoutes from "./routes/appointmentRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 import bodyParser from "body-parser";
 
 
@@ -24,6 +25,8 @@ app.use('/users', userRoutes);
 app.use('/camps', campRoutes);
 // Use appointment routers
 app.use('/appointments', appointmentRoutes);
+// Use admin routers
+app.use('/admins', adminRoutes);
 
 //connect with mongodb
 mongoose

@@ -7,13 +7,15 @@ import Title from "../components/register/Title";
 import Labels from "../components/register/Labels";
 import { useUser } from "../context/UserContext";
 import logo from '../assets/images/logo.jpg'
+import { useSnackbar } from 'notistack';
 // import bcrypt from 'bcryptjs';
 
 const Register = () => {
-  const { currentUser, login } = useUser();
+  const { login } = useUser();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [comfirm, setComfirm] = useState("");
   const [image, setImage] = useState("");
   const [age, setAge] = useState("");
   const [gender, setGender] = useState("");
@@ -21,6 +23,7 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
   const [showType, setShowType] = useState("register");
   const navigate = useNavigate();
+  const { enqueueSnackbar } = useSnackbar();
   console.log(image);
 
   // const handlePassword = async (e) => {
@@ -42,8 +45,10 @@ const Register = () => {
     e.preventDefault();
     const message = await login(email, password);
     if (message) {
-      alert(message)
+      // alert(message)
+      enqueueSnackbar(message, {variant: 'error'});
     } else{
+      enqueueSnackbar("Login Successful!", {variant: 'success'});
       navigate("/");
     }
     
@@ -54,6 +59,7 @@ const Register = () => {
     formData.append('name', name )
     formData.append('email', email)
     formData.append('password', password)
+    formData.append('comfirm', comfirm)
     formData.append('age', age);
     formData.append('gender', gender);
     formData.append('phone', phone);
@@ -65,8 +71,10 @@ const Register = () => {
       .then(() => {
         setLoading(false);
         navigate("/");
+        enqueueSnackbar("Register Successful!", {variant: 'success'});
       })
       .catch((e) => {
+        enqueueSnackbar(e.response.data.message, {variant: 'error'});
         console.log(e);
         setLoading(false);
       });
@@ -95,7 +103,6 @@ const Register = () => {
               <Spiner />
             ) : showType === "register" ? (
               <>
-                {currentUser ? <p>Name: {currentUser.password}</p> : ""}
                 <Title title={"Sign-up"} />
                 <div className="relative z-0 w-full mb-5 group">
                   <input
@@ -127,7 +134,7 @@ const Register = () => {
                     required
                     onChange={(e) => setAge(e.target.value)}
                   />
-                  <Labels name={"DOB dd/mm/yy"} />
+                  <Labels name={"dd/mm/yy"} />
                 </div>
                 {/* gender */}
                 <div className="relative z-0 w-full mb-5 group">
@@ -166,6 +173,7 @@ const Register = () => {
                   <div className="relative z-0 w-full mb-5 group">
                     <input
                       type="password"
+                      onChange={(e) => setComfirm(e.target.value)}
                       className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                       placeholder=" "
                       required

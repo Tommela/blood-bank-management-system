@@ -1,0 +1,64 @@
+import express from "express";
+import { Admin } from "../models/adminModel.js";
+import multer from "multer";
+import bcrypt from "bcrypt";
+const upload = multer({ dest: 'uploads/' })
+
+const router = express.Router();
+
+router.post('/', upload.single('image'), async (req, res) => {
+    console.log(req.body);
+    try {
+        if ( !req.body ) { 
+            return res.status(400).send({
+                message: 'Success, send admin info'
+            });
+        }
+        //check email format
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!regex.test(req.body.email)) {
+            return res.status(401).send({
+                message: 'Invalid email format'
+            });
+        }
+        //check existing email is exist or not
+        const existEmail = await Admin.findOne({ email: req.body.email });
+        if (existEmail) {
+            return res.status(409).send({
+                message: 'Email is already exit!'
+            });
+        }
+        //check same password or not
+        if (req.body.password !== req.body.comfirm) {
+            return res.status(401).send({
+                message: 'Password should be same'
+            });
+        }
+        //check image is insert or not
+        if (!req.file) {
+            return res.status(409).send({
+                message: 'You need to upload profile picture'
+            });
+        }
+        // hash password
+        const salt = 10;
+        const hash = await bcrypt.hash(req.body.password, salt);
+        const newAdmin = {
+            name: req.body.name,
+            email: req.body.email,
+            password: hash,
+            age: req.body.age,
+            gender: req.body.gender,
+            phone: req.body.phone,
+            role: req.body.role,
+            imageUrl: req.file.path,
+        };
+        const admin = await Admin.create(newAdmin);
+        return res.status(201).send(admin);
+    } catch (e) {
+        console.log(e.message);
+        res.status(500).send({message: e.message})
+    }
+});
+
+export default router;

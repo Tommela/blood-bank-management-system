@@ -32,7 +32,7 @@ export const UserProvider = ({ children }) => {
               const user = response.data.user;
               setCurrentUser(user)
               localStorage.setItem("currentUser", JSON.stringify(user));
-              // return 'Login successful';
+              return null;
             } 
           } catch (e) {
             return e.response.data.message;
