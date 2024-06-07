@@ -6,6 +6,7 @@ const upload = multer({ dest: 'uploads/' })
 
 const router = express.Router();
 
+//register route admin
 router.post('/', upload.single('image'), async (req, res) => {
     console.log(req.body);
     try {
@@ -74,5 +75,55 @@ router.post('/', upload.single('image'), async (req, res) => {
         res.status(500).send({message: e.message})
     }
 });
+
+//admin login route
+router.post('/login', async (req, res) => {
+    try {
+        if ( !req.body ) {
+            return res.status(400).send({
+                message: 'Success, sending admin email & password'
+            });
+        }
+        const { email, password} = req.body;
+        console.log(email);
+        console.log(password);
+        const user = await Admin.findOne({email: email})
+        console.log(user);
+        if(user) {
+            const validPassword = await bcrypt.compare(password, user.password);
+            if(validPassword) {
+                return res.status(200).json({user});
+            }
+            else {
+                return res.status(401).send({
+                    message: 'Invalid email or password'
+                })
+            }
+        } else {
+            return res.status(401).send({
+                message: 'Invalid email or password'
+            })
+        }
+    } catch (e) {
+        console.log(e.message);
+        res.status(500).send({message: e.message})
+    }
+})
+
+//admin get routes
+router.get('/', async (req, res) => {
+    try {
+        const users = await Admin.find({});
+        return res.status(200).json({
+            length: users.length,
+            data: users
+        });
+    } catch (e) {
+        console.log(e.message);
+        res.status(500).send({message: e.message})
+    }
+});
+
+
 
 export default router;

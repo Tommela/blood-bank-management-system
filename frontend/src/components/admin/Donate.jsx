@@ -8,6 +8,7 @@ const Donate = () => {
   const [openModal, setOpenModal] = useState(false);
   const [select, setSelected] = useState('');
   const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState('');
   const navigate = useNavigate();
   useEffect(() => {
     setLoading(true);
@@ -79,6 +80,15 @@ const Donate = () => {
     });
   }
 
+  const handleSearch = (e) => {
+    setSearch(e.target.value);
+  };
+
+  const filteredAppointments = appointments.filter(appointment =>
+    appointment.username.toLowerCase().includes(search.toLowerCase()) ||
+    appointment.bloodType.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <div className=" p-7">
       <div className="">
@@ -86,6 +96,7 @@ const Donate = () => {
           Manage Donate
         </h1>
         <hr className=" border border-red-950 mb-10" />
+        <input type="text" placeholder="Search Name & Blood Type" value={search} onChange={handleSearch} className="mb-4 p-2 px-4 w-1/3 border border-gray-300 rounded-md" />
         <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
           <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
             <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
@@ -122,7 +133,7 @@ const Donate = () => {
                 <Spiner />
               ) : (
                 <>
-                {appointments.map((appointment, index) => (
+                {filteredAppointments.map((appointment, index) => (
                   <>
                      <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                        <th

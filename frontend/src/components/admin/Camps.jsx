@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom';
 const Camps = () => {
   const [camps, setCamps] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState('');
+
 
   useEffect(() => {
     setLoading(true);
@@ -20,6 +22,14 @@ const Camps = () => {
       });
   }, []);
 
+  const handleSearch = (e) => {
+    setSearch(e.target.value);
+  };
+
+  const filteredCamps = camps.filter(camp =>
+    camp.name.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <div className=' p-7'>
       {loading ? (
@@ -28,8 +38,9 @@ const Camps = () => {
         <div className="">
         <h1 className=' text-4xl uppercase font-thin text-red-700'>Camp</h1>
         <hr className=' border border-red-950 mb-10' />
+        <input type="text" placeholder="Search Hospital or Camp" value={search} onChange={handleSearch} className="mb-4 p-2 px-4 w-1/3 border border-gray-300 rounded-md" />
         <div className=" my-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {camps.map((camp) => (
+          {filteredCamps.map((camp) => (
            <>
             <div className=" bg-slate-50 p-5 rounded-xl shadow-lg">
                <div>

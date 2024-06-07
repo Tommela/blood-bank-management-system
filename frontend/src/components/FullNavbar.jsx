@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useUser } from "../context/UserContext";
 import { Modal } from "flowbite-react";
 import logo from "../assets/images/logo.jpg";
@@ -11,7 +11,27 @@ const FullNavbar = () => {
   const [openModal, setOpenModal] = useState(false);
   const [appointments, setAppointments] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [camps, setCamps] = useState([]);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    setLoading(true);
+    axios
+      .get(`http://localhost:5000/camps`)
+      .then((response) => {
+        setCamps(response.data.data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        setLoading(false);
+        console.log(error);
+      });
+  }, []);
+
+  const hospitals = {};
+  camps.forEach((camp) => {
+    hospitals[camp._id] = camp.name;
+  });
 
   const handleSignin = async (e) => {
     e.preventDefault();
@@ -19,7 +39,7 @@ const FullNavbar = () => {
   };
   const handleAdminRoute = async (e) => {
     e.preventDefault();
-    navigate("/admin");
+    navigate("/admin-login");
   };
   
   useEffect(() => {
@@ -175,9 +195,6 @@ const FullNavbar = () => {
                 <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                   <tr>
                     <th scope="col" className="px-6 py-3">
-                      No
-                    </th>
-                    <th scope="col" className="px-6 py-3">
                       Blood Type
                     </th>
                     <th scope="col" className="px-6 py-3">
@@ -193,6 +210,9 @@ const FullNavbar = () => {
                     <th scope="col" className="px-6 py-3 ">
                       Hospital
                     </th>
+                    <th scope="col" className="px-6 py-3">
+                      Updated Date
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -200,13 +220,9 @@ const FullNavbar = () => {
                     <Spiner />
                   ) : (
                     <>
-                    {appointments.map((appointment, index) => (
+                    {appointments.map((appointment) => (
                       <>
                          <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
-                           <th
-                             scope="row"
-                             className="text-sm px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-                           > {index + 1} </th>
                            <td className="px-4 py-4 uppercase">{appointment.bloodType}</td>
                            <td className="px-4 py-4 uppercase">{appointment.type}</td>
                            <td className="px-6 py-4 uppercase">{appointment.action}</td>
@@ -215,9 +231,12 @@ const FullNavbar = () => {
                                 month: 'long',
                                 year: 'numeric'
                             })}</td>
-                            <Link to={`/update/${appointment.hospitalId}`}>
-                                <td className="px-6 py-4 uppercase font-bold"> check </td>
-                            </Link>
+                            <td className="px-6 py-4 uppercase font-bold">  {hospitals[appointment.hospitalId] || 'Unknown'} </td>
+                            <td className="px-6 py-4 uppercase"> {new Date(appointment.updatedAt).toLocaleDateString('en-US', {
+                              day: '2-digit',
+                              month: 'long',
+                              year: 'numeric'
+                          })}</td>
                          </tr>
                       </>
                     ))}
