@@ -1,8 +1,10 @@
-
+import { motion, useTransform, useViewportScroll } from "framer-motion";
 
 const Intro = () => {
+  const { scrollYProgress } = useViewportScroll();
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.3]);
   return (
-    <div className=" px-12 lg:px-32 pt-5 mb-5 ">
+    <motion.div style={{ scale }} className=" px-12 lg:px-32 pt-5 mb-5 ">
         <div className=" grid grid-cols-1 md:grid-cols-3 py-12">
         <div className=" text-6xl text-start font-mono">
             Get <br></br>{" "}
@@ -16,22 +18,20 @@ const Intro = () => {
            <div className="flex sm:flex-row flex-col sm:items-center h-full pt-14">
             <div className=" w-2/3">
                 <h2 className=" font-mono text-xl font-bold">
-                What are avaliable
+                The Power Of Donation Blood : Saving Lives
                 </h2>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                Molestias eum atque totam assumenda doloremque sapiente
-                voluptatibus molestiae explicabo, vero iusto.
+                The goal of our blood bank management system is to help blood donors and receivers in Myanmar communicate with one another. People may now register as blood donors and submit vital information about their blood type, location, and availability with ease thanks to our user-friendly platform.
             </div>
             <div className=" w-1/3">
                 <button className=" bg-rose-700 text-white py-2 px-12 rounded-full mt-5 transition delay-150 duration-300 ease-in-out hover:scale-110">
-                Explore
+                Read More
                 </button>
             </div>
             </div>
            </div>
         </div>
         </div>
-    </div>
+    </motion.div>
   )
 }
 

@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import { useAdmin } from "../../context/AdminContext";
 import { useEffect, useState } from "react";
 import axios from "axios";
-import Spiner from "../Spiner";
 
 
 const Profile = () => {
@@ -96,12 +95,12 @@ const Profile = () => {
                       <h2 className="font-semibold text-lg">Mini Dashboard</h2>
                       <div className="mt-4">
                         <div className="flex items-center justify-between bg-lime-400 py-3 px-2">
-                          <p className="text-white">Total Member</p>
+                          <p className="text-white">Total Members</p>
                           <p className="text-white"> {adminLength} </p>
                         </div>
                         <hr className="my-4 border-t border-gray-200 "  />
                         <div className="flex items-center justify-between bg-lime-500 py-3 px-2">
-                          <p className="text-white">Total Customers</p>
+                          <p className="text-white">Total Users</p>
                           <p className="text-white"> {userLength} </p>
                         </div>
                         <hr className="my-4 border-t border-gray-200" />

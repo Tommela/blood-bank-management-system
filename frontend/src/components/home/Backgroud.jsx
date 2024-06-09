@@ -1,7 +1,10 @@
 import backgroundImage from '../../assets/images/donate.jpg'; 
+import { motion, useTransform, useViewportScroll } from "framer-motion";
 const Backgroud = () => {
+  const { scrollYProgress } = useViewportScroll();
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.5]);
   return (
-    <div className=" px-12 lg:px-32 py-5 mb-10 ">
+    <motion.div style={{ scale }} className=" px-12 lg:px-32 py-5 my-3 ">
         <div className=" relative">
             <img src={backgroundImage} className=" w-full h-[600px] rounded-xl object-cover"/>
             <div className="text-black text-2xl md:text-3xl absolute inset-0 flex items-center left-3 right-3  ">
@@ -25,7 +28,7 @@ const Backgroud = () => {
              </div>
             </div>
         </div>
-    </div>
+    </motion.div>
   )
 }
 

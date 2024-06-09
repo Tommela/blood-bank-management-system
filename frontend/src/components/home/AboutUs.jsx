@@ -1,8 +1,8 @@
-import aboutus from '../../assets/images/aboutus.jpg'
+import aboutus from '../../assets/images/about.jpg'
 
 const AboutUs = () => {
     return (
-      <div className=" px-12 lg:px-32 py-10 mb-10">
+      <div id="AboutUs" className=" px-12 lg:px-32 py-10 mb-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 mt-6">
             <div>
               <h1 className="text-4xl font-bold text-black">Our Architectural</h1>

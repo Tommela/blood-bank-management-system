@@ -134,7 +134,7 @@ const Register = () => {
                     required
                     onChange={(e) => setAge(e.target.value)}
                   />
-                  <Labels name={"dd/mm/yy"} />
+                  <Labels name={"Enter DOB, format (dd/mm/yy)"} />
                 </div>
                 {/* gender */}
                 <div className="relative z-0 w-full mb-5 group">

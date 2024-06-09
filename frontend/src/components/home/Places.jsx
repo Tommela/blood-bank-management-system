@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Modal } from "flowbite-react";
 import { useUser } from "../../context/UserContext";
 const Places = () => {
+
   const { currentUser } = useUser();
   const [openModal, setOpenModal] = useState(false);
   const [camps, setCamps] = useState([]);
@@ -64,6 +65,7 @@ const Places = () => {
     };
     getAllCamp();
   }, []);
+  
   return (
     <> 
       <div id="camp" className="px-12 lg:px-32 pt-5 mb-10">

@@ -90,7 +90,7 @@ const FullNavbar = () => {
               <ul className="font-medium flex flex-col md:items-center p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
                 <li>
                   <a
-                    href="#"
+                    href="#Home"
                     className="block py-2 px-3 text-white bg-rose-700 rounded md:bg-transparent md:text-rose-700 md:p-0 dark:text-white md:dark:text-rose-500"
                     aria-current="page"
                   >
@@ -99,7 +99,7 @@ const FullNavbar = () => {
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href="#AboutUs"
                     className="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-rose-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
                   >
                     About Us
@@ -107,7 +107,7 @@ const FullNavbar = () => {
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href="#ContactUs"
                     className="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-rose-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
                   >
                     Contact Us
@@ -115,7 +115,7 @@ const FullNavbar = () => {
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href="#Policy"
                     className="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-rose-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
                   >
                     Policy
@@ -123,7 +123,7 @@ const FullNavbar = () => {
                 </li>
                 <li>
                   <a
-                    href="#"
+                    href="#camp"
                     className="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-rose-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
                   >
                     Camp
@@ -185,7 +185,7 @@ const FullNavbar = () => {
                    <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Email - </span>{currentUser.email}</p>
                    <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Phone - </span>{currentUser.phone}</p>
                    <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Gender - </span>{currentUser.gender}</p>
-                   <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Age - </span>{currentUser.age}</p>   
+                   <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">DOB - </span>{currentUser.age}</p>   
                  </div>
                 </div>
               </div>
@@ -235,7 +235,9 @@ const FullNavbar = () => {
                             <td className="px-6 py-4 uppercase"> {new Date(appointment.updatedAt).toLocaleDateString('en-US', {
                               day: '2-digit',
                               month: 'long',
-                              year: 'numeric'
+                              year: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit'
                           })}</td>
                          </tr>
                       </>
