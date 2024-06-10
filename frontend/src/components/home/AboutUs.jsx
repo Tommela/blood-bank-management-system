@@ -1,8 +1,16 @@
 import aboutus from '../../assets/images/about.jpg'
-
+import { motion } from 'framer-motion';
 const AboutUs = () => {
     return (
-      <div id="AboutUs" className=" px-12 lg:px-32 py-10 mb-10">
+      <motion.div 
+      initial={{ scale: 0.8, y: 200 }} 
+      whileInView={{ scale: 1, y: 0 }}
+      exit={{ scale: 0.8, y: -200 }}
+      transition={{
+        duration: 0.5,
+        delay: 0.1
+      }}
+      id="AboutUs" className=" px-12 lg:px-32 py-10 mb-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 mt-6">
             <div>
               <h1 className="text-4xl font-bold text-black">Our Architectural</h1>
@@ -34,7 +42,7 @@ const AboutUs = () => {
               <img src={aboutus} alt="About Us" style={{ width: '100%', height: '500px', objectFit: 'cover' }} className="rounded-lg shadow-md"/>
             </div>
           </div>
-      </div>
+      </motion.div>
     );
   };
   

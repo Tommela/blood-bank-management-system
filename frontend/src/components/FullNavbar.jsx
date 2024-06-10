@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useUser } from "../context/UserContext";
 import { Modal } from "flowbite-react";
 import logo from "../assets/images/logo.jpg";
 import axios from "axios";
 import Spiner from "./Spiner";
+import { motion } from "framer-motion";
 const FullNavbar = () => {
   const { currentUser, logout } = useUser();
   const [isOpen, setIsOpen] = useState(false);
@@ -77,9 +78,27 @@ const FullNavbar = () => {
                 className="h-8 w-8 border-2 border-green-800 rounded-full"
                 alt="Flowbite Logo"
               />
-              <span className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white font-mono uppercase text-rose-900">
+              <motion.div
+                initial={{ scale: 50, y:-300, x:-400 }}
+                animate={{ scale: [200, 0], y: 700, x: 1500 }}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.1
+                }}
+                className=" bg-black rounded-full h-5 w-5 p-1 overflow-hidden"
+              >
+                
+              </motion.div>
+              <motion.span 
+              initial={{ scale: 0 }}
+              animate={{ scale: [10, 1] }}
+              transition={{
+                duration: 0.8,
+                delay: 0.1
+              }}
+              className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white font-mono uppercase text-rose-900">
                 Blood Bank
-              </span>
+              </motion.span>
             </a>
             <button className=" md:hidden" onClick={handleBar}>
               <i className="fa-solid fa-bars"></i>

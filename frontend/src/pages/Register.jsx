@@ -8,6 +8,7 @@ import Labels from "../components/register/Labels";
 import { useUser } from "../context/UserContext";
 import logo from '../assets/images/logo.jpg'
 import { useSnackbar } from 'notistack';
+import { motion } from "framer-motion";
 // import bcrypt from 'bcryptjs';
 
 const Register = () => {
@@ -26,16 +27,6 @@ const Register = () => {
   const { enqueueSnackbar } = useSnackbar();
   console.log(image);
 
-  // const handlePassword = async (e) => {
-  //   setPassword(e.target.value);
-  //   try {
-  //     const saltRounds = 10;
-  //     const hash = await bcrypt.hash(password, saltRounds);
-  //     setPassword(hash);
-  //   } catch (error) {
-  //     console.error('Error hashing password:', error);
-  //   }
-  // }
   const handleHomeRoute = async (e) => {
     e.preventDefault();
     navigate("/");
@@ -81,7 +72,31 @@ const Register = () => {
   };
   return (
     <>
-      <div className=" grid grid-cols-1 md:grid-cols-2 min-h-screen items-center gap-7">
+      <motion.div
+        initial={{y: 0}}
+        animate={{y: -1000}}
+        exit={{y: 0}}
+        transition={{
+          duration: 0.6,
+          delay: 0.1
+        }}
+        
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          background: 'black',
+          zIndex: 9999, // Ensure it's on top
+        }}
+      />
+      <motion.div 
+       initial={{ y: 1000 }}
+       animate={{ y:  0}}
+       exit={{y: 0}}
+       transition={{ duration: 0.5, delay: 0.2 }} 
+      className=" grid grid-cols-1 md:grid-cols-2 min-h-screen items-center gap-7">
         <div className="hidden md:block ">
           <img
             src={login_photo}
@@ -250,7 +265,7 @@ const Register = () => {
             )}
           </div>
         </div>
-      </div>
+      </motion.div>
     </>
   );
 };

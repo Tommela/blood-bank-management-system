@@ -2,6 +2,7 @@ import { FaFacebook, FaInstagram, FaTelegramPlane } from "react-icons/fa";
 import contactus from "../../assets/images/co.jpg";
 import emailjs from '@emailjs/browser';
 import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 
 const ContactUs = () => {
   const formRef = useRef();
@@ -26,8 +27,17 @@ const ContactUs = () => {
 
   return (
     <>
-      <div id="ContactUs" className="px-12 lg:px-32 py-10 mb-10 bg-red-700">
-        <div className="grid lg:grid-cols-2 grid-cols-1 gap-7">
+      <motion.div 
+      id="ContactUs" className="px-12 lg:px-32 py-20 mb-20 mt-20 bg-red-700 min-h-screen">
+        <motion.div 
+         initial={{ scale: 0.5, y: 200 }} 
+         whileInView={{ scale: 1, y: 0 }}
+         exit={{ scale: 0.8, y: -200 }}
+         transition={{
+           duration: 0.6,
+           delay: 0.1
+         }}
+        className="grid lg:grid-cols-2 grid-cols-1 gap-7">
           <div className="flex items-center justify-center">
             <img
               src={contactus}
@@ -71,11 +81,13 @@ const ContactUs = () => {
               </div>
             </div>
           </form>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </>
   );
 };
 
 export default ContactUs;
+
+
 

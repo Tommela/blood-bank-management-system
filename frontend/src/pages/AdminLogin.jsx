@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useSnackbar } from 'notistack';
 import { useNavigate } from "react-router-dom";
 import { useAdmin } from "../context/AdminContext";
-
+import { motion } from "framer-motion"; 
 const AdminLogin = () => {
   const { login } = useAdmin();
   const [email, setEmail] = useState("");
@@ -24,8 +24,12 @@ const AdminLogin = () => {
   };
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-200">
-      <div className="bg-white rounded-lg grid grid-cols-1 md:grid-cols-2 max-w-4xl shadow-lg">
-        <div className=" p-8">
+      <motion.div 
+       initial={{ y: 1000 }}
+       animate={{ y:  [1000, -100, 0, 20, 0]}}
+       transition={{ duration: 0.9, delay: 0.2 }} 
+      className="bg-white rounded-lg grid grid-cols-1 md:grid-cols-2 max-w-4xl shadow-lg">
+        <div className=" px-8 py-20">
           <h2 className="text-2xl font-semibold mb-6">Log in</h2>
             <div className="mb-4">
               <label className="block text-gray-700">Your e-mail</label>
@@ -75,7 +79,7 @@ const AdminLogin = () => {
             
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -7,7 +7,6 @@ import AboutUs from "../components/home/AboutUs";
 import Places from "../components/home/Places";
 import PolicyPage from "../components/home/PolicyPage";
 
-
 const Home = () => {
   return (
     <>
