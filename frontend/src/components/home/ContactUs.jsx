@@ -28,7 +28,7 @@ const ContactUs = () => {
   return (
     <>
       <motion.div 
-      id="ContactUs" className="px-12 lg:px-32 py-20 mb-20 mt-20 bg-red-700 min-h-screen">
+      id="ContactUs" className="px-12 lg:px-32 py-20 mb-20 mt-20 bg-red-700 ">
         <motion.div 
          initial={{ scale: 0.5, y: 200 }} 
          whileInView={{ scale: 1, y: 0 }}
@@ -37,7 +37,7 @@ const ContactUs = () => {
            duration: 0.6,
            delay: 0.1
          }}
-        className="grid lg:grid-cols-2 grid-cols-1 gap-7">
+        className="grid lg:grid-cols-2 grid-cols-1 gap-7 ">
           <div className="flex items-center justify-center">
             <img
               src={contactus}
