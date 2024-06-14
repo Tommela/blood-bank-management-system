@@ -16,7 +16,7 @@ const ContactUs = () => {
 
     const form = formRef.current;
     const params = {
-      from_name: form["name"].value,
+      from_name: form["namename"].value,
       message: form["message"].value,
     };
     emailjs.send("service_f5hhnnp", "template_nmfvtjt", params).then(function(res) {
@@ -56,7 +56,7 @@ const ContactUs = () => {
                 name="namename"
                 type="text"
                 className="w-full text-gray-600 placeholder-gray-400 shadow-sm bg-transparent text-sm font-normal rounded-sm border border-gray-200 focus:outline-none pl-4 mb-5"
-                placeholder="Email"
+                placeholder="Enter Your Email"
               />
               <textarea
                 id="message"
@@ -69,13 +69,13 @@ const ContactUs = () => {
                 Send
               </button>
               <div className="flex space-x-4 mt-4 ">
-                <a className="text-gray-800 hover:text-gray-600">
+                <a href="https://web.telegram.org/a/" className="text-gray-800 hover:text-gray-600">
                   <FaTelegramPlane />
                 </a>
-                <a className="text-gray-800 hover:text-gray-600">
+                <a href="https://www.instagram.com/" className="text-gray-800 hover:text-gray-600">
                   <FaInstagram />
                 </a>
-                <a className=" text-gray-800 hover:text-gray-600">
+                <a href="https://www.facebook.com/" className=" text-gray-800 hover:text-gray-600">
                   <FaFacebook />
                 </a>
               </div>

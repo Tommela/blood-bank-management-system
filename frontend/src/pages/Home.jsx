@@ -6,6 +6,7 @@ import ContactUs from "../components/home/ContactUs";
 import AboutUs from "../components/home/AboutUs";
 import Places from "../components/home/Places";
 import PolicyPage from "../components/home/PolicyPage";
+import Footer from "../components/Footer";
 
 const Home = () => {
   return (
@@ -18,6 +19,7 @@ const Home = () => {
       <ContactUs />
       <AboutUs />
       <PolicyPage />
+      <Footer />
     </>
   );
 };

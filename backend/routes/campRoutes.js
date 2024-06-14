@@ -13,6 +13,21 @@ router.post('/',upload.single('image'), async(req, res) => {
                 message: 'Success, send camp or hospital info'
             });
         }
+         //check email format
+         const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+         if (!regex.test(req.body.email)) {
+             return res.status(401).send({
+                 message: 'Invalid email format'
+             });
+         }
+
+         // Check phone number length
+         if (req.body.password.length > 11) {
+            return res.status(401).send({
+                message: 'Wrong Phone Number Length'
+            });
+        }
+        
         const newCamp = {
             name: req.body.name,
             location: req.body.location,

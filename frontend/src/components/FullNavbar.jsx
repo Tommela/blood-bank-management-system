@@ -70,13 +70,13 @@ const FullNavbar = () => {
         <nav className="bg-white dark:bg-gray-900  w-full border-b border-gray-200 dark:border-gray-600 px-4">
           <div className="flex flex-wrap items-center justify-between p-4">
             <a
-              href="https://flowbite.com/"
+              href=""
               className="flex items-center space-x-3 rtl:space-x-reverse "
             >
               <img
                 src={logo}
                 className="h-8 w-8 border-2 border-green-800 rounded-full"
-                alt="Flowbite Logo"
+                alt=""
               />
               <motion.div
                 initial={{ scale: 50, y:-300, x:-400 }}
@@ -142,7 +142,7 @@ const FullNavbar = () => {
                 </li>
                 <li>
                   <a
-                    href="#camp"
+                    href="#Camp"
                     className="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-rose-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
                   >
                     Camp
@@ -204,7 +204,7 @@ const FullNavbar = () => {
                    <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Email - </span>{currentUser.email}</p>
                    <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Phone - </span>{currentUser.phone}</p>
                    <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Gender - </span>{currentUser.gender}</p>
-                   <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">DOB - </span>{currentUser.age}</p>   
+                   <p className=" text-gray-600"><span className=" font-bold text-gray-500 uppercase text-sm">Date of Birth - </span>{currentUser.age}</p>   
                  </div>
                 </div>
               </div>

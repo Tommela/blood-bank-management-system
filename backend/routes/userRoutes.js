@@ -35,6 +35,12 @@ router.post('/', upload.single('image'), async (req, res) => {
                 message: 'Password should be same'
             });
         }
+        // Check phone number length
+        if (req.body.password.length > 11) {
+            return res.status(401).send({
+                message: 'Wrong Phone Number Length'
+            });
+        }
          // Check password length
          if (req.body.password.length < 8) {
             return res.status(401).send({

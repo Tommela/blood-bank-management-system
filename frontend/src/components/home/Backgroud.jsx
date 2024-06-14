@@ -14,7 +14,7 @@ const Backgroud = () => {
                 </p>
                 <div className="flex justify-center mt-5">
                   <a
-                    href="#camp"
+                    href="#Camp"
                     className="select-none rounded-lg bg-rose-500 py-2 px-6 text-center align-middle font-sans text-sm font-bold uppercase text-white transition-all hover:bg-white hover:text-black focus:ring focus:ring-gray-300 active:opacity-85 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
                   >
                    Donate

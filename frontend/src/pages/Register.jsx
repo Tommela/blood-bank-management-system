@@ -111,8 +111,8 @@ const Register = () => {
                 src={logo}
                 className="h-10 w-10 border-2 border-green-800 rounded-full"
                 alt="Flowbite Logo"
-              />
-              <div className=" uppercase font-mono">Blook</div>
+              /><br/>
+              <div className=" uppercase font-mono">Blood Bank</div>
             </div>
             {loading ? (
               <Spiner />
@@ -143,13 +143,13 @@ const Register = () => {
                 {/* age */}
                 <div className="relative z-0 w-full mb-5 group">
                   <input
-                    type="text"
+                    type="date"
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
                     required
                     onChange={(e) => setAge(e.target.value)}
                   />
-                  <Labels name={"Enter DOB, format (dd/mm/yy)"} />
+                  <Labels name={"Enter Date of Birth (dd/mm/yy)"} />
                 </div>
                 {/* gender */}
                 <div className="relative z-0 w-full mb-5 group">
@@ -165,7 +165,7 @@ const Register = () => {
                 {/* phone */}
                 <div className="relative z-0 w-full mb-5 group">
                   <input
-                    type="text"
+                    type="number"
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
                     required
@@ -193,7 +193,7 @@ const Register = () => {
                       placeholder=" "
                       required
                     />
-                    <Labels name={"Comfirm it"} />
+                    <Labels name={"Confirmed Password"} />
                   </div>
                 </div>
                 {/* image file */}

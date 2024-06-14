@@ -67,13 +67,13 @@ const AdminRegister = () => {
                 className="h-10 w-10 border-2 border-green-800 rounded-full"
                 alt="Flowbite Logo"
               />
-              <div className=" uppercase font-mono">Blook</div>
+              <div className=" uppercase font-mono">Blood Bank</div>
             </div>
             {loading ? (
               <Spiner />
             ) :  (
               <>
-                <Title title={"Sign-up"} />
+                <Title title={"Add New Admin or Staff"} />
                 <div className="relative z-0 w-full mb-5 group">
                   <input
                     type="text"
@@ -161,7 +161,7 @@ const AdminRegister = () => {
                       placeholder=" "
                       required
                     />
-                    <Labels name={"Comfirm it"} />
+                    <Labels name={"Confirmed Password"} />
                   </div>
                 </div>
                 {/* image file */}
@@ -175,7 +175,7 @@ const AdminRegister = () => {
                   className=" bg-black py-2 px-12 text-white font-mono"
                   onClick={handleUserSignup}
                 >
-                  Sign-up
+                  Add
                 </button>
               </>
             )}

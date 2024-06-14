@@ -2,7 +2,6 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import Spiner from "../Spiner";
 import { Modal } from "flowbite-react";
-import { Link } from "react-router-dom";
 
 const Userlist = () => {
   const [users, setUsers] = useState([]);
@@ -10,6 +9,7 @@ const Userlist = () => {
   const [userAppointments, setUserAppointments] = useState([]);
   const [openModal, setOpenModal] = useState(false);
   const [search, setSearch] = useState('');
+  const [camps, setCamps] = useState([]);
 
   useEffect(() => {
     setLoading(true);
@@ -24,6 +24,25 @@ const Userlist = () => {
             setLoading(false);
         })
   }, [])
+
+  useEffect(() => {
+    setLoading(true);
+    axios
+      .get(`http://localhost:5000/camps`)
+      .then((response) => {
+        setCamps(response.data.data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        setLoading(false);
+        console.log(error);
+      });
+  }, []);
+
+  const hospitals = {};
+  camps.forEach((camp) => {
+    hospitals[camp._id] = camp.name;
+  });
 
 
 
@@ -173,9 +192,11 @@ const Userlist = () => {
                               month: 'long',
                               year: 'numeric'
                           })}</td>
-                          <Link to={`/admin/update/${appointment.hospitalId}`}> 
-                          <td className="px-4 py-2 uppercase bg-red-700 text-center text-white rounded-lg"> Check </td>
-                          </Link>
+                          
+                          <td className="px-6 py-4 uppercase">
+                          {hospitals[appointment.hospitalId] || 'Unknown'} 
+                          </td>
+                      
                        </tr>
                     </>
                   ))}

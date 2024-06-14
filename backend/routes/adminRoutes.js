@@ -49,6 +49,12 @@ router.post('/', upload.single('image'), async (req, res) => {
                 message: 'Password must be strong! - at least one uppercase, letter, number & one special character'
             });
         }
+        // Check phone number length
+        if (req.body.password.length > 11) {
+            return res.status(401).send({
+                message: 'Wrong Phone Number Length'
+            });
+        }
         //check image is insert or not
         if (!req.file) {
             return res.status(409).send({

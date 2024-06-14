@@ -5,7 +5,7 @@ const Intro = () => {
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.3]);
   return (
     <motion.div style={{ scale }} className=" px-12 lg:px-32 pt-5 mb-5 ">
-        <div className=" grid grid-cols-1 md:grid-cols-3 py-12">
+        <div id="Home" className=" grid grid-cols-1 md:grid-cols-3 py-12">
         <motion.div
         initial={{x: -500}}
         animate={{x: 0}}
@@ -46,7 +46,7 @@ const Intro = () => {
              }}
             className=" w-1/3">
                 <button className=" bg-rose-700 text-white py-2 px-12 rounded-full mt-5 transition delay-150 duration-300 ease-in-out hover:scale-110">
-                Read More
+                <a href="#AboutUs">Read More</a>
                 </button>
             </motion.div>
             </div>

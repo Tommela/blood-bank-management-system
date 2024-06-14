@@ -22,15 +22,15 @@ const Dashboard = () => {
             setLoading(false);
           });
       }, []);
+
+      
     
   return (
     <div className=" p-7">
-       <h1 className=' text-4xl uppercase font-thin text-red-700'>dashboard</h1>
-       <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, atque vero distinctio quidem eius commodi illum laboriosam unde tempora voluptate?</p>
+       <h1 className=' text-4xl uppercase font-thin text-red-700'>Dashboard</h1>
        <hr className=' border border-red-950 mb-10' />
        <InsertCamp />
-       <h2 className=" text-2xl uppercase font-thin text-red-700 mt-10 mb-5">Coperated Hospitals & Camps</h2>
-       <p className=" my-5" >Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, atque vero distinctio quidem eius commodi illum laboriosam unde tempora voluptate?</p>
+       <h2 className=" text-2xl uppercase font-thin text-red-700 mt-10 mb-5">Hospitals & Camps</h2>
       {loading ? <Spiner /> :(
         <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
             <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
@@ -40,7 +40,7 @@ const Dashboard = () => {
                             Name
                         </th>
                         <th scope="col" className="px-6 py-3">
-                        Image
+                            Image
                         </th>
                         <th scope="col" className="px-6 py-3">
                             Location

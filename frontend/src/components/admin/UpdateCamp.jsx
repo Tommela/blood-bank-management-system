@@ -86,7 +86,7 @@ const UpdateCamp = () => {
             </div>
             <div className="p-3 ">
                <div className=" lg:w-4/5 shadow-lg px-7 py-10  rounded-lg bg-slate-700">
-                <h1 className=" text-3xl p-2 mb-2 uppercase font-mono text-white text-center">Update HOC Info</h1>
+                <h1 className=" text-3xl p-2 mb-2 uppercase font-mono text-white text-center">Update Hospital or Camp Info</h1>
                 <hr className=" mt-2 mb-5" />
                <div className="space-y-6 ">
                 <input

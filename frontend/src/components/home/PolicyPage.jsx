@@ -3,7 +3,7 @@ import policy from "../../assets/images/policy.jpg";
 import { motion } from 'framer-motion';
 const PolicyPage = () => {
   return (
-    <div className=" px-12 lg:px-32 py-10 bg-red-700 text-white">
+    <div id="Policy" className=" px-12 lg:px-32 py-10 bg-red-700 text-white">
     <motion.div 
      initial={{ scale: 0.8, y: 200 }} 
      whileInView={{ scale: 1, y: 0 }}
@@ -35,7 +35,7 @@ const PolicyPage = () => {
             </ul>
 
             <div className="mt-6">
-              <a href='#camp' className="bg-white text-black font-bold py-2 px-4 rounded hover:bg-white-700">
+              <a href='#Camp' className="bg-white text-black font-bold py-2 px-4 rounded hover:bg-white-700">
                 Donate Now
               </a>
             </div>

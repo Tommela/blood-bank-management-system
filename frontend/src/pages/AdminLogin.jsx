@@ -30,9 +30,9 @@ const AdminLogin = () => {
        transition={{ duration: 0.9, delay: 0.2 }} 
       className="bg-white rounded-lg grid grid-cols-1 md:grid-cols-2 max-w-4xl shadow-lg">
         <div className=" px-8 py-20">
-          <h2 className="text-2xl font-semibold mb-6">Log in</h2>
+          <h2 className="text-2xl font-semibold mb-6">Sign-in to Admin Dashboard</h2>
             <div className="mb-4">
-              <label className="block text-gray-700">Your e-mail</label>
+              <label className="block text-gray-700">Email Address</label>
               <input
                 type="email"
                 placeholder="name@domain.com"
@@ -52,14 +52,14 @@ const AdminLogin = () => {
             <div className="flex items-center mb-4">
               <input type="checkbox" id="keepLoggedIn" className="mr-2" />
               <label htmlFor="keepLoggedIn" className="text-gray-700">
-                Keep me logged in
+                Keep me signed-in
               </label>
             </div>
             <button
               onClick={handleUserSignin}
               className="w-full bg-green-500 text-white p-3 rounded-lg hover:bg-green-600"
             >
-              Log In
+              Sign-in
             </button>
         </div>
         <div className="relative flex items-center justify-center">

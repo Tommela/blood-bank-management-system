@@ -11,6 +11,7 @@ const Profile = () => {
   const [appointmentLength, setAppointmentLength] = useState('');
   const [campLength, setCampLength] = useState('');
   const [loading, setLoading] = useState(false);
+  const { currentAdmin } = useAdmin()
 
   useEffect(() => {
     setLoading(true);
@@ -80,16 +81,18 @@ const Profile = () => {
                 <UserProfile />
                 <div className="">
                     {/* for register */}
-                    <div className="bg-white rounded-lg shadow-md p-6">
-                      <h2 className="font-semibold text-lg">Register For New Member</h2>
-                      <div className="mt-4">
-                        <p className=" text-justify mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis perspiciatis 
-                          debitis quaerat quidem. Esse consectetur, cupiditate nobis alias eius obcaecati!</p>
-                        <button  onClick={handleRegisterRoute} className="btn bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded">
-                          Add New Member
-                        </button>
-                      </div>
-                    </div>
+                    {currentAdmin.role == "admin" ? (
+                     <div className="bg-white rounded-lg shadow-md p-6">
+                     <h2 className="font-semibold text-lg">Register For New Member</h2>
+                     <div className="mt-4">
+                       <p className=" text-justify mb-2">You can add other admin or staff right here to click the button below!</p>
+                       <button  onClick={handleRegisterRoute} className="btn bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded">
+                         Add New Member
+                       </button>
+                     </div>
+                   </div>
+                    ) : ""}
+                   
                     {/* for something */}
                     <div className="bg-white rounded-lg shadow-md p-6 mt-4">
                       <h2 className="font-semibold text-lg">Mini Dashboard</h2>
@@ -137,7 +140,7 @@ const UserProfile = () => {
             <h1 className="mt-4 font-semibold text-lg">My profile</h1>
             <div className="flex w-full justify-between">
               <div></div> {/* Empty div for alignment */}
-              <p className="text-gray-500 text-sm">Account Creted Date: {new Date(currentAdmin.createdAt).toLocaleDateString('en-US', {
+              <p className="text-gray-500 text-sm">Account Created Date: {new Date(currentAdmin.createdAt).toLocaleDateString('en-US', {
                   day: '2-digit',
                   month: 'long',
                   year: 'numeric'
@@ -162,7 +165,7 @@ const UserProfile = () => {
             </div>
             <hr className="my-4 border-t border-gray-200" />
             <div className="mt-4 flex items-center justify-between">
-              <p className="text-gray-500">DOB - {currentAdmin.age}</p>
+              <p className="text-gray-500">Date of Birth - {currentAdmin.age}</p>
             </div>
           </div>
          
