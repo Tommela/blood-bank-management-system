@@ -78,7 +78,7 @@ const Userlist = () => {
          User List
         </h1>
         <hr className=" border border-red-950 mb-10" />
-        <input type="text" placeholder="Search User" value={search} onChange={handleSearch} className="mb-4 p-2 px-4 w-1/3 border border-gray-300 rounded-md" />
+        <input type="text" placeholder="Search User Name" value={search} onChange={handleSearch} className="mb-4 p-2 px-4 w-1/3 border border-gray-300 rounded-md" />
         <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
           <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
             <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">

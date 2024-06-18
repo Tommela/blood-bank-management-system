@@ -22,7 +22,7 @@ const PolicyPage = () => {
         </div>
         <div className="grid grid-cols-1 gap-10 mt-6">
           <div>
-            <h1 className="text-3xl font-bold">Policy for Donors</h1> <br />
+            <h1 className="text-3xl font-bold">Policy for Donors</h1> 
             <ul className="mt-4 space-y-4">
               <li className="list-disc">You must be below the age of 18 to 55.</li>
               <li className="list-disc">You must weigh more than 110 pounds.</li>

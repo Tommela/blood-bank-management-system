@@ -11,7 +11,7 @@ const BloodRequest = () => {
                 <div className=" flex justify-center items-center">
                     <div className="">
                         <h1 className=" font-mono text-3xl uppercase mb-3 text-justify">Welcome, you can request blood</h1>
-                        <p>Hope and Support at Your Hands, Thank you for visiting our blood bank website. Blood donation has the ability to save lives and give hope to people in need, in our opinion. Blood transfusion needs in Myanmar can be met by kind donors. So, you can request blood type you need. We are here for you.</p>
+                        <p>Hope and Support with our hands. Thank you for visiting our blood bank website. Blood donation has the ability to save lives and give hope to people in need. So, you can request blood type you need. Don't weast your time. We are here for you.</p>
                         <div className=" flex w-full font-mono py-7">
                             <a href='#Camp' className='py-2 px-8 rounded-md bg-white text-black mr-4 uppercase'>Request Blood</a>
                         </div>

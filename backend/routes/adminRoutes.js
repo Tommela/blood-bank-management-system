@@ -11,7 +11,7 @@ router.post('/', upload.single('image'), async (req, res) => {
     console.log(req.body);
     try {
         if ( !req.body ) { 
-            return res.status(400).send({
+            return res.status(401).send({
                 message: 'Success, send admin info'
             });
         }
@@ -43,7 +43,7 @@ router.post('/', upload.single('image'), async (req, res) => {
         }
 
         // Check password strength
-        const strongRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+        const strongRegex =  /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$ %^&*-]).{8,}$/;
         if (!strongRegex.test(req.body.password)) {
             return res.status(401).send({
                 message: 'Password must be strong! - at least one uppercase, letter, number & one special character'

@@ -37,8 +37,8 @@ const AboutUs = () => {
                   <p> - Approved by Goverments & WHO </p>
                   <hr className="border-t-4 border-yellow-500 mt-4" />
                   <h3 className="text-lg font-bold mt-2">99% Success</h3>
-                  <p> - We enhance our business & offer a hand to from afar users. </p>
-                  <p> - Our system's security is safe & high performance </p>
+                  <p> - We enhance our business and offer a hand to users from afar. </p>
+                  <p> - Our system's security is safe and high-performance. </p>
                 </div>
               </div>
             </div>

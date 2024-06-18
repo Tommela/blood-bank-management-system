@@ -45,7 +45,18 @@ const Register = () => {
     
   };
 
+  const checkCompleteInfo = () => {
+    if (!name || !email || !password || !comfirm || !age || !gender || !phone || !image) {
+      enqueueSnackbar("Incomplete Registeration", { variant: 'error' });
+      return true;
+    }
+  }
+
   const handleUserSignup = () => {
+    const check = checkCompleteInfo();
+    if (check) {
+      return
+    }
     const formData = new FormData()
     formData.append('name', name )
     formData.append('email', email)
@@ -69,6 +80,12 @@ const Register = () => {
         console.log(e);
         setLoading(false);
       });
+  };
+
+  const handleAgeRestriction = () => {
+    const today = new Date();
+    const limit = new Date(today.setFullYear(today.getFullYear() - 18));
+    return limit.toISOString().split('T')[0];
   };
   return (
     <>
@@ -125,6 +142,7 @@ const Register = () => {
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
                     required
+                    value={name}
                     onChange={(e) => setName(e.target.value)}
                   />
                   <Labels name={"Name"} />
@@ -136,6 +154,7 @@ const Register = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
+                    value={email}
                     required
                   />
                   <Labels name={"Email Address"} />
@@ -147,21 +166,26 @@ const Register = () => {
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
                     required
+                    value={age}
                     onChange={(e) => setAge(e.target.value)}
+                    max={handleAgeRestriction()}
                   />
-                  <Labels name={"Enter Date of Birth (dd/mm/yy)"} />
+                  <Labels name={"Enter Date of Birth"} />
                 </div>
                 {/* gender */}
-                <div className="relative z-0 w-full mb-5 group">
-                  <input
-                    type="text"
-                    className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-                    placeholder=" "
-                    required
-                    onChange={(e) => setGender(e.target.value)}
-                  />
-                  <Labels name={"Gender"} />
-                </div>
+                <select
+                  value={gender}
+                  onChange={(e) => setGender(e.target.value)}
+                  required
+                  className=" mb-4 bg-gray-50 border border-gray-100 text-gray-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "
+                >
+                  <option selected value="null">
+                    Choose Gender
+                  </option>
+                  <option value="male">male</option>
+                  <option value="female">female</option>
+                  <option value="others">others</option>
+                </select>
                 {/* phone */}
                 <div className="relative z-0 w-full mb-5 group">
                   <input
@@ -169,14 +193,16 @@ const Register = () => {
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
                     required
+                    value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
-                  <Labels name={"Eg- 09356375"} />
+                  <Labels name={"Eg- 01234567891"} />
                 </div>
                 {/* password */}
                 <div className="grid md:grid-cols-2 md:gap-6">
                   <div className="relative z-0 w-full mb-5 group">
                     <input
+                      value={password}
                       type="password"
                       onChange={(e) => setPassword(e.target.value)}
                       className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
@@ -187,6 +213,7 @@ const Register = () => {
                   </div>
                   <div className="relative z-0 w-full mb-5 group">
                     <input
+                      value={comfirm}
                       type="password"
                       onChange={(e) => setComfirm(e.target.value)}
                       className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"

@@ -35,7 +35,7 @@ const Intro = () => {
                 <h2 className=" font-mono text-xl font-bold">
                 The Power Of Donation Blood : Saving Lives
                 </h2>
-                The goal of our blood bank management system is to help blood donors and receivers in Myanmar communicate with one another. People may now register as blood donors and submit vital information about their blood type, location, and availability with ease thanks to our user-friendly platform.
+                The goal of our blood bank management system is to help blood donors and receivers communicate with each other in Myanmar. People can now register as blood donors and submit forms about their blood types, hospital locations, and messages. And also the receivers can request blood from donors. We made this system user-friendly.
             </motion.div>
             <motion.div
              initial={{x: 500}}

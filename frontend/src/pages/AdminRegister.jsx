@@ -23,7 +23,18 @@ const AdminRegister = () => {
     const navigate = useNavigate();
     const { enqueueSnackbar } = useSnackbar();
 
+    const checkCompleteInfo = () => {
+      if (!name || !email || !password || !comfirm || !age || !gender || !phone || !role || !image) {
+        enqueueSnackbar("Incomplete Registeration", { variant: 'error' });
+        return true;
+      }
+    }
+
     const handleUserSignup = () => {
+        const check = checkCompleteInfo();
+        if (check) {
+          return
+        }
         const formData = new FormData()
         formData.append('name', name )
         formData.append('email', email)
@@ -76,6 +87,7 @@ const AdminRegister = () => {
                 <Title title={"Add New Admin or Staff"} />
                 <div className="relative z-0 w-full mb-5 group">
                   <input
+                    value={name}
                     type="text"
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
@@ -87,6 +99,7 @@ const AdminRegister = () => {
                 {/* email */}
                 <div className="relative z-0 w-full mb-5 group">
                   <input
+                    value={email}
                     type="email"
                     onChange={(e) => setEmail(e.target.value)}
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
@@ -98,7 +111,8 @@ const AdminRegister = () => {
                 {/* age */}
                 <div className="relative z-0 w-full mb-5 group">
                   <input
-                    type="text"
+                    type="date"
+                    value={age}
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
                     required
@@ -107,20 +121,24 @@ const AdminRegister = () => {
                   <Labels name={"dd/mm/yy"} />
                 </div>
                 {/* gender */}
-                <div className="relative z-0 w-full mb-5 group">
-                  <input
-                    type="text"
-                    className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
-                    placeholder=" "
-                    required
-                    onChange={(e) => setGender(e.target.value)}
-                  />
-                  <Labels name={"Gender"} />
-                </div>
+                <select
+                  value={gender}
+                  onChange={(e) => setGender(e.target.value)}
+                  required
+                  className=" mb-4 bg-gray-50 border border-gray-100 text-gray-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "
+                >
+                  <option selected value="null">
+                    Choose Gender
+                  </option>
+                  <option value="male">male</option>
+                  <option value="female">female</option>
+                  <option value="others">others</option>
+                </select>
                 {/* phone */}
                 <div className="relative z-0 w-full mb-5 group">
                   <input
                     type="text"
+                    value={phone}
                     className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
                     placeholder=" "
                     required
@@ -128,6 +146,7 @@ const AdminRegister = () => {
                   />
                   <Labels name={"Eg- 09356375"} />
                 </div>
+                {/* role */}
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
@@ -145,6 +164,7 @@ const AdminRegister = () => {
                 <div className="grid md:grid-cols-2 md:gap-6">
                   <div className="relative z-0 w-full mb-5 group">
                     <input
+                      value={password}
                       type="password"
                       onChange={(e) => setPassword(e.target.value)}
                       className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
@@ -155,6 +175,7 @@ const AdminRegister = () => {
                   </div>
                   <div className="relative z-0 w-full mb-5 group">
                     <input
+                      value={comfirm}
                       type="password"
                       onChange={(e) => setComfirm(e.target.value)}
                       className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
@@ -166,6 +187,7 @@ const AdminRegister = () => {
                 </div>
                 {/* image file */}
                 <input
+                  value={image[0]}
                   type="file"
                   onChange={(e) => setImage(e.target.files[0])}
                   className="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"

@@ -53,6 +53,7 @@ const Places = () => {
       .then(() => {
         setLoading(false);
         setOpenModal(!openModal);
+        window.location.reload(true);
       })
       .catch((e) => {
         console.log(e);
@@ -135,11 +136,10 @@ const Places = () => {
                     <Modal.Header>Agreements</Modal.Header>
                     <Modal.Body>
                       <div className="space-y-6">
-                      <h2 className="  font-bold">Agreements</h2>
-                        <p >❤️ Donor has to agree with that policy. If you don't meet the specifications or requirement,
-                          a donate request will reject via online or outside. </p>
-                        <p>❤️ You can read policy & requirement about donor, you can click <span className=" font-bold">policy</span>  to check it.
-                        or click <a className=" font-bold" href="#Policy" onClick={() => setNoti(!noti)}>View Policy</a>. </p>
+                      <h2 className="  font-bold">Description</h2>
+                        <p >❤️ The donor has to agree with the privacy policy and the donor's policy. If you don't know the specifications or requirements, it will be rejected online and outside </p>
+                        <p>❤️ You can read the policy and requirements for donors; you can check the <span className=" font-bold"> Policy Tab </span> 
+                        or <a className=" font-bold" href="#Policy" onClick={() => setNoti(!noti)}>View Policy</a>. </p>
                       </div>
                     </Modal.Body>
                     <Modal.Footer>

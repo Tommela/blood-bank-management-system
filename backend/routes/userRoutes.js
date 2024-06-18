@@ -29,28 +29,44 @@ router.post('/', upload.single('image'), async (req, res) => {
                 message: 'Email is already exit!'
             });
         }
-        //check same password or not
-        if (req.body.password !== req.body.comfirm) {
+
+        // check under 18 year
+        const DOB = new Date(req.body.age);
+        const today = new Date();
+        const limit = new Date();
+        limit.setFullYear(today.getFullYear() - 18);
+
+        if (DOB > limit) {
             return res.status(401).send({
-                message: 'Password should be same'
+                message: 'You are too young to sign-up'
             });
         }
+
         // Check phone number length
-        if (req.body.password.length > 11) {
+        if (req.body.phone.length > 11) {
             return res.status(401).send({
                 message: 'Wrong Phone Number Length'
             });
         }
+        
          // Check password length
          if (req.body.password.length < 8) {
             return res.status(401).send({
                 message: 'Password length should be at least 8'
             });
         }
+
+        //check same password or not
+        if (req.body.password !== req.body.comfirm) {
+            return res.status(401).send({
+                message: 'Password should be same'
+            });
+        }
+
+
          // Check password strength
-         //  reference this regex from 
-         //  https://stackoverflow.com/questions/19605150/regex-for-password-must-contain-at-least-eight-characters-at-least-one-number-a
-         const strongRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+         //  reference this regex from i hate regex
+         const strongRegex = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$ %^&*-]).{8,}$/;
          if (!strongRegex.test(req.body.password)) {
              return res.status(401).send({
                  message: 'Password should include at least one uppercase, lowercase number & special character'

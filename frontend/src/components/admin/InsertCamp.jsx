@@ -43,6 +43,7 @@ const InsertCamp = () => {
     .then(() => {
       setOpenModal(!openModal);
       navigate("/admin");
+      window.location.reload(true);
       enqueueSnackbar("Add Camp Successful!", {variant: 'success'});
     })
     .catch((e) => {
