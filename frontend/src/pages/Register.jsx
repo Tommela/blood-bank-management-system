@@ -69,7 +69,7 @@ const Register = () => {
     
     setLoading(true);
     axios
-      .post("http://localhost:5000/users/", formData)
+      .post("http://localhost:5001/users/", formData)
       .then(() => {
         setLoading(false);
         navigate("/");

@@ -18,7 +18,7 @@ const UpdateCamp = () => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get(`http://localhost:5000/camps/${id}`)
+      .get(`http://localhost:5001/camps/${id}`)
       .then((response) => {
         setName(response.data.name);
         setLocation(response.data.location);
@@ -44,7 +44,7 @@ const UpdateCamp = () => {
     formData.append('imageUrl', image)
     setLoading(true);
     axios
-    .put(`http://localhost:5000/camps/${id}`, formData)
+    .put(`http://localhost:5001/camps/${id}`, formData)
     .then(() => {
       setLoading(false);
       navigate("/admin");
@@ -57,7 +57,7 @@ const UpdateCamp = () => {
   const handleDelete = () => {
     setLoading(true);
     axios
-      .delete(`http://localhost:5000/camps/${id}`)
+      .delete(`http://localhost:5001/camps/${id}`)
       .then(() => {
         setLoading(false);
         navigate('/admin');
@@ -81,7 +81,7 @@ const UpdateCamp = () => {
           {/* <img className=" h-screen w-full  rounded-sm object-cover" src={updatecamp} alt=""/> */}
           <div className="absolute inset-0  grid grid-cols-1 md:grid-cols-2  items-center justify-center gap-6  px-2 bg-white">
             <div className=" flex flex-col justify-center items-center rounded-lg bg-slate-100 p-5">
-              <img className="rounded-lg object-cover h-[500px] w-2/3 shadow-xl " src={`http://localhost:5000/${image}`} alt="" />
+              <img className="rounded-lg object-cover h-[500px] w-2/3 shadow-xl " src={`http://localhost:5001/${image}`} alt="" />
               <h1 className=" text-2xl bg-gray-50 py-2 mt-4 px-4 uppercase rounded-lg">{name} </h1>
             </div>
             <div className="p-3 ">

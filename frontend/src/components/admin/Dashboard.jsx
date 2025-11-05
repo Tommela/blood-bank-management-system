@@ -12,7 +12,7 @@ const Dashboard = () => {
     useEffect(() => {
         setLoading(true);
         axios
-          .get("http://localhost:5000/camps")
+          .get("http://localhost:5001/camps")
           .then((response) => {
             setCamps(response.data.data)
             setLoading(false);
@@ -67,7 +67,7 @@ const Dashboard = () => {
                                {camp.name}
                            </th>
                            <td className="px-6 py-4">
-                               <img className=" h-20 w-32 object-cover" src={`http://localhost:5000/${camp?.imageUrl}`} alt="" />
+                               <img className=" h-20 w-32 object-cover" src={`http://localhost:5001/${camp?.imageUrl}`} alt="" />
                            </td>
                            <td className="px-6 py-4">
                                {camp.location}

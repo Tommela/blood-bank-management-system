@@ -16,7 +16,7 @@ const Profile = () => {
   useEffect(() => {
     setLoading(true);
     axios
-        .get("http://localhost:5000/users")
+        .get("http://localhost:5001/users")
         .then((response) => {
             setUsersLength(response.data.length);
             setLoading(false);
@@ -30,7 +30,7 @@ const Profile = () => {
   useEffect(() => {
     setLoading(true);
     axios
-        .get("http://localhost:5000/admins")
+        .get("http://localhost:5001/admins")
         .then((response) => {
             setAdminsLength(response.data.length);
             setLoading(false);
@@ -44,7 +44,7 @@ const Profile = () => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get("http://localhost:5000/appointments")
+      .get("http://localhost:5001/appointments")
       .then((response) => {
         setAppointmentLength(response.data.length);
         setLoading(false);
@@ -58,7 +58,7 @@ const Profile = () => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get("http://localhost:5000/camps")
+      .get("http://localhost:5001/camps")
       .then((response) => {
         setCampLength(response.data.length);
         setLoading(false);
@@ -134,7 +134,7 @@ const UserProfile = () => {
           <div className="flex flex-col items-center">
             <img
               className="rounded object-cover w-96 h-72 shadow-lg"
-              src={`http://localhost:5000/${currentAdmin?.imageUrl}`}
+              src={`http://localhost:5001/${currentAdmin?.imageUrl}`}
               alt="Profile"
             />
             <h1 className="mt-4 font-semibold text-lg">My profile</h1>

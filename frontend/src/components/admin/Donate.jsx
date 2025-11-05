@@ -13,7 +13,7 @@ const Donate = () => {
   useEffect(() => {
     setLoading(true);
     axios
-        .get("http://localhost:5000/appointments")
+        .get("http://localhost:5001/appointments")
         .then((response) => {
             const filtered = response.data.data.filter(appointment => appointment.type === 'donate');
             setAppointments(filtered);
@@ -28,7 +28,7 @@ const Donate = () => {
   const fetchAppointments = () => {
     setLoading(true);
     axios
-      .get("http://localhost:5000/appointments")
+      .get("http://localhost:5001/appointments")
       .then((response) => {
         const filtered = response.data.data.filter(appointment => appointment.type === 'donate');
         setAppointments(filtered);
@@ -67,7 +67,7 @@ const Donate = () => {
     console.log(data);
     setLoading(true);
     axios
-    .put(`http://localhost:5000/appointments/${select._id}`, data)
+    .put(`http://localhost:5001/appointments/${select._id}`, data)
     .then(() => {
       setLoading(false);
       setOpenModal(false);

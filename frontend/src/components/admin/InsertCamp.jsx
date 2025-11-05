@@ -39,7 +39,7 @@ const InsertCamp = () => {
     formData.append('phone', phone)
     formData.append('image', image)
     axios
-    .post("http://localhost:5000/camps/", formData)
+    .post("http://localhost:5001/camps/", formData)
     .then(() => {
       setOpenModal(!openModal);
       navigate("/admin");
@@ -53,7 +53,7 @@ const InsertCamp = () => {
   }
   useEffect(() => {
     axios
-        .get("http://localhost:5000/users")
+        .get("http://localhost:5001/users")
         .then((response) => {
             setUsersLength(response.data.length);
         })
@@ -64,7 +64,7 @@ const InsertCamp = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/camps")
+      .get("http://localhost:5001/camps")
       .then((response) => {
         setCampLength(response.data.length);
       })
@@ -75,7 +75,7 @@ const InsertCamp = () => {
 
   useEffect(() => {
     axios
-        .get("http://localhost:5000/admins")
+        .get("http://localhost:5001/admins")
         .then((response) => {
             setAdminsLength(response.data.length);
         })
@@ -86,7 +86,7 @@ const InsertCamp = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/appointments")
+      .get("http://localhost:5001/appointments")
       .then((response) => {
         setAppointmentLength(response.data.length);
       })

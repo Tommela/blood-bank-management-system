@@ -49,7 +49,7 @@ const Places = () => {
     };
     setLoading(true);
     axios
-      .post("http://localhost:5000/appointments", data)
+      .post("http://localhost:5001/appointments", data)
       .then(() => {
         setLoading(false);
         setOpenModal(!openModal);
@@ -64,7 +64,7 @@ const Places = () => {
     setLoading(true);
     const getAllCamp = async () => {
       await axios
-        .get("http://localhost:5000/camps")
+        .get("http://localhost:5001/camps")
         .then((response) => {
           setCamps(response.data.data);
           setLoading(false);
@@ -93,7 +93,7 @@ const Places = () => {
                     <div>
                       <img
                         className=" rounded-lg object-cover w-full h-72"
-                        src={`http://localhost:5000/${camp?.imageUrl}`}
+                        src={`http://localhost:5001/${camp?.imageUrl}`}
                         alt=""
                       />
                     </div>

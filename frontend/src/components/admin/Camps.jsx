@@ -11,7 +11,7 @@ const Camps = () => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get("http://localhost:5000/camps")
+      .get("http://localhost:5001/camps")
       .then((response) => {
         setCamps(response.data.data)
         setLoading(false);
@@ -44,7 +44,7 @@ const Camps = () => {
            <>
             <div className=" bg-slate-50 p-5 rounded-xl shadow-lg">
                <div>
-                 <img className=' rounded-lg object-cover w-full h-72' src={`http://localhost:5000/${camp?.imageUrl}`} alt="" />
+                 <img className=' rounded-lg object-cover w-full h-72' src={`http://localhost:5001/${camp?.imageUrl}`} alt="" />
                </div>
                <div className="">
                 <h2 className=' text-xl mt-3'>{camp.name} </h2>

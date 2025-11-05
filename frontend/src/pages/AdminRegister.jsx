@@ -25,6 +25,8 @@ const AdminRegister = () => {
 
     const checkCompleteInfo = () => {
       if (!name || !email || !password || !comfirm || !age || !gender || !phone || !role || !image) {
+        console.log(name, email, password, confirm, age, gender, phone, image)
+
         enqueueSnackbar("Incomplete Registeration", { variant: 'error' });
         return true;
       }
@@ -48,7 +50,7 @@ const AdminRegister = () => {
         
         setLoading(true);
         axios
-          .post("http://localhost:5000/admins/", formData)
+          .post("http://localhost:5001/admins/", formData)
           .then(() => {
             setLoading(false);
             navigate("/admin", { replace: true });

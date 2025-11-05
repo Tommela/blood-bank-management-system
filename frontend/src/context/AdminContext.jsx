@@ -27,7 +27,7 @@ export const AdminProvider = ({ children }) => {
           };
           console.log(data);
           try {
-            const response = await axios.post("http://localhost:5000/admins/login", data)
+            const response = await axios.post("http://localhost:5001/admins/login", data)
             console.log(response);
             if (response.data.user) {
               const user = response.data.user;

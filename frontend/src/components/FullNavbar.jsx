@@ -18,7 +18,7 @@ const FullNavbar = () => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get(`http://localhost:5000/camps`)
+      .get(`http://localhost:5001/camps`)
       .then((response) => {
         setCamps(response.data.data);
         setLoading(false);
@@ -47,7 +47,7 @@ const FullNavbar = () => {
     if (currentUser) {
         setLoading(true);
         axios
-            .get("http://localhost:5000/appointments")
+            .get("http://localhost:5001/appointments")
             .then((response) => {
                 const filtered = response.data.data.filter(appointment => appointment.userId === currentUser._id);
                 setAppointments(filtered);
@@ -196,7 +196,7 @@ const FullNavbar = () => {
              <div className="">
               <div className=" grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-7">
                 <div className="">
-                  <img className=" rounded-lg object-cover h-72 w-full" src={`http://localhost:5000/${currentUser?.imageUrl}`} alt="" />
+                  <img className=" rounded-lg object-cover h-72 w-full" src={`http://localhost:5001/${currentUser?.imageUrl}`} alt="" />
                 </div>
                 <div className=" p-3 shadow-md rounded-md flex items-center">
                  <div className="">

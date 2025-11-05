@@ -14,7 +14,7 @@ const Userlist = () => {
   useEffect(() => {
     setLoading(true);
     axios
-        .get("http://localhost:5000/users")
+        .get("http://localhost:5001/users")
         .then((response) => {
             setUsers(response.data.data);
             setLoading(false);
@@ -28,7 +28,7 @@ const Userlist = () => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get(`http://localhost:5000/camps`)
+      .get(`http://localhost:5001/camps`)
       .then((response) => {
         setCamps(response.data.data);
         setLoading(false);
@@ -50,7 +50,7 @@ const Userlist = () => {
     const handleUserAppointment = async (id) => {
       setLoading(true);
       await axios
-        .get("http://localhost:5000/appointments")
+        .get("http://localhost:5001/appointments")
         .then((response) => {
           const filtered = response.data.data.filter(appointment => appointment.userId === id);
           setUserAppointments(filtered);
@@ -70,7 +70,7 @@ const Userlist = () => {
     const filteredusers = users.filter(user =>
       user.name.toLowerCase().includes(search.toLowerCase())
     );
-  // http://localhost:5000/users
+  // http://localhost:5001/users
   return (
     <div className=' p-7'>
       <div className="">
@@ -123,7 +123,7 @@ const Userlist = () => {
                          scope="row"
                          className="text-sm px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                        > {index + 1} </th>
-                       <td className="px-6 py-4"> <img className=" h-20 w-32 object-cover" src={`http://localhost:5000/${user?.imageUrl}`} alt="" /> </td>
+                       <td className="px-6 py-4"> <img className=" h-20 w-32 object-cover" src={`http://localhost:5001/${user?.imageUrl}`} alt="" /> </td>
                        <td className="px-6 py-4 "> {user.name} </td>
                        <td className="px-6 py-4 ">
                         {user.email}
